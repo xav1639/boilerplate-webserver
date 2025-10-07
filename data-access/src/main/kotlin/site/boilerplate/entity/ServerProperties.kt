@@ -13,7 +13,7 @@ class ServerProperties(
 
     @Id
     @GeneratedValue
-    val serverPropertiesId: Long,
+    val serverPropertiesId: Long = 0L,
 
     @Column
     val healthCheckResponseMessage: String

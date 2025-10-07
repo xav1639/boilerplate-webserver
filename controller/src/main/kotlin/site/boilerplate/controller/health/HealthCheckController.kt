@@ -5,6 +5,7 @@ import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
 import org.springframework.stereotype.Controller
 import org.springframework.web.bind.annotation.GetMapping
+import site.boilerplate.logging.logger
 import site.boilerplate.repository.ServerPropertiesRepository
 
 @Controller
@@ -14,14 +15,19 @@ class HealthCheckController(
 ) {
 
     @GetMapping("/health")
-    fun healthCheck(): ResponseEntity<String> =
-        ResponseEntity
+    fun healthCheck(): ResponseEntity<String> {
+        logger.info("Received health check request")
+
+        return ResponseEntity
             .status(HttpStatus.OK)
             .body(environment.getRequiredProperty("health-check.message"))
+    }
 
     @GetMapping("/health/db")
-    fun dbHealthCheck(): ResponseEntity<String> =
-        ResponseEntity
+    fun dbHealthCheck(): ResponseEntity<String> {
+        logger.info("Received db health check request")
+
+        return ResponseEntity
             .status(HttpStatus.OK)
             .body(
                 serverPropertiesRepository
@@ -30,4 +36,9 @@ class HealthCheckController(
                     ?.healthCheckResponseMessage
                     ?: "No health check response message found in the `server_properties` table"
             )
+    }
+
+    companion object {
+        private val logger = logger()
+    }
 }

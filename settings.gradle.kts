@@ -5,3 +5,4 @@ pluginManagement {
 rootProject.name = "boilerplate-webserver"
 
 include("controller")
+include("data-access")

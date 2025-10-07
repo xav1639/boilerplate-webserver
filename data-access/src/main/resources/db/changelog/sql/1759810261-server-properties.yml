@@ -1,0 +1,19 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1759810261-server-properties
+      author: developer-one
+      changes:
+        - createTable:
+            tableName: server_properties
+            columns:
+              - column:
+                  name: server_properties_id
+                  type: bigserial
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: health_check_response_message
+                  type: text
+                  constraints:
+                    nullable: false

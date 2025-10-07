@@ -38,7 +38,7 @@ kotlin {
     }
 }
 
-tasks.withType<Test> {
+tasks.test {
     jvmArgs.add("-javaagent:${mockitoAgent.asPath}")
     useJUnitPlatform()
 }

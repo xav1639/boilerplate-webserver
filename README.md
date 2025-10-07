@@ -1,6 +1,6 @@
 <h1 align="center">Boilerplate Webserver</h1>
 <p align="center">
-  <img src="https://media1.tenor.com/m/SgZjVlpBogAAAAAd/xd.gif" />
+  <img src="https://media1.tenor.com/m/SgZjVlpBogAAAAAd/xd.gif"  alt="skeleton dancing"/>
 </p>
 <hr />
 
@@ -17,6 +17,7 @@ This project is expecting you to be using the following versions:
 | Language(s)            | Kotlin/Java    | 2.2.20/21 |
 | Framework              | Spring Boot    | 3.5.6     |
 | Database               | PostgreSQL     | 17.6      |
+| Schema Migration       | Liquibase      | 5.0.0     |
 | Continuous Integration | Github Actions | N/A       |
 | Continuous Deployment  | Github Actions | N/A       |
 
@@ -28,10 +29,17 @@ Add the following to your `.bashrc` file (or equivalent), substituting actual pa
 export BWA_PATH="/path/to/this/dir"
 ```
 
+You'll need to set up a data source, run the following command to configure your local environments PostgreSQL Docker container:
+```shell
+./scripts/dev/build_local_env.sh
+```
+
+If you don't have Docker installed, follow the directions here to download docker on your system: https://docs.docker.com/engine/install/
+
 ## Building and Running
 
 ### Build
-On Linux/MacOS, run the following command to test and build the project:
+On Linux/macOS, run the following command to test and build the project:
 ```shell
 ./gradlew build
 ```

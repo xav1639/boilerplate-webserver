@@ -2,7 +2,7 @@ plugins {
     id("common-conventions")
     id("org.springframework.boot")
 
-    kotlin("plugin.jpa") version "2.2.20"
+    kotlin("plugin.jpa")
 }
 
 dependencies {

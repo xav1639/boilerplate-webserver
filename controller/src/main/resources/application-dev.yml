@@ -6,3 +6,8 @@ spring:
       password: password
     username: postgres
     password: password
+
+logging:
+  level:
+    site:
+      boilerplate: debug

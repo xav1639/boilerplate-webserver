@@ -1,10 +1,22 @@
 <h1 align="center">Boilerplate Webserver</h1>
 <p align="center">
-  <img src="https://media1.tenor.com/m/SgZjVlpBogAAAAAd/xd.gif" />
+  <img src="https://media1.tenor.com/m/SgZjVlpBogAAAAAd/xd.gif"  alt="skeleton dancing"/>
 </p>
 <hr />
 
-**NOTE:** This application was written in a Unix environment. It is the nature of Gradle that we should be able to execute code similarly regardless of environment using the wrapper Gradle scripts, however I have never tested functionality in a Windows so results may vary.
+**NOTE:** This application was written in a Unix environment. It is the nature of Gradle that we should be able to 
+execute code similarly regardless of environment using the wrapper Gradle scripts, however I have never tested 
+functionality in a Windows so results may vary.
+
+## Table of Contents
+- [Pre-requisites](#pre-requisites)
+    * [Technology Used](#technology-used)
+    * [Environment](#environment)
+    * [Schema Migrations](#schema-migrations)
+- [Building and Running](#building-and-running)
+    * [Build](#build)
+    * [Run](#run)
+- [Usage](#usage)
 
 ## Pre-requisites
 
@@ -17,6 +29,7 @@ This project is expecting you to be using the following versions:
 | Language(s)            | Kotlin/Java    | 2.2.20/21 |
 | Framework              | Spring Boot    | 3.5.6     |
 | Database               | PostgreSQL     | 17.6      |
+| Schema Migration       | Liquibase      | 5.0.1     |
 | Continuous Integration | Github Actions | N/A       |
 | Continuous Deployment  | Github Actions | N/A       |
 
@@ -28,10 +41,45 @@ Add the following to your `.bashrc` file (or equivalent), substituting actual pa
 export BWA_PATH="/path/to/this/dir"
 ```
 
+You'll need to set up a data source, run the following command to configure your local environments PostgreSQL Docker container:
+```shell
+./scripts/dev/build_local_env.sh
+```
+
+If you don't have Docker installed, follow the directions here to download docker on your system: https://docs.docker.com/engine/install/
+
+### Schema Migrations
+This project uses Liquibase to manage schema migrations. Liquibase was chosen over other tools for its database agnostic
+language options (XML, YAML, JSON, and SQL are available) for managing DDL changes. Should future developers decide that
+PostgreSQL is not right for their project, Liquibase allows for a seamless transition between data sources. In addition
+to DB agnostic language options, Liquibase also does a fine job at handling multiple data source.
+
+The main schema migration file is located at `$BWA_PATH/data-access/src/main/resources/db/changelog/db.changelog-sql.yml`
+
+The important piece of the main changelog file is this:
+```yaml
+  - includeAll:
+      path: db/changelog/sql
+```
+This tells Liquibase to scan the `db/changelog/sql` (relative to the main classpath of the data-source sub-project) 
+directory for all migration scripts. Liquibase will read this directory in alphabetical order to determine which 
+migrations need to be run.
+
+To maintain parity with the pattern already set up and to avoid any conflicts with other developers, you should name
+your migration scripts in the following format: `<current unix timestamp>-<feature description>.yml`. The ID for your
+changeset should be the same as the name of the file. 
+
+For example, here is a snippet of `1759810261-server-properties.yml`:
+```yaml
+databaseChangeLog:
+  - changeSet:
+      id: 1759810261-server-properties
+```
+
 ## Building and Running
 
 ### Build
-On Linux/MacOS, run the following command to test and build the project:
+On Linux/macOS, run the following command to test and build the project:
 ```shell
 ./gradlew build
 ```

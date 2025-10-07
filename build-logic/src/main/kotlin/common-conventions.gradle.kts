@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "site.boilerplate"
-version = "0.1.0"
+version = "0.2.0"
 
 java {
     toolchain {
@@ -38,7 +38,7 @@ kotlin {
     }
 }
 
-tasks.withType<Test> {
+tasks.test {
     jvmArgs.add("-javaagent:${mockitoAgent.asPath}")
     useJUnitPlatform()
 }

@@ -4,6 +4,9 @@ plugins {
 }
 
 dependencies {
+    // Local sub-projects
+    implementation(project(":data-access"))
+
     // Spring Boot
     implementation("org.springframework.boot:spring-boot-starter-web")
 }

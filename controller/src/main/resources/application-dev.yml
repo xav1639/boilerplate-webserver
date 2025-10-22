@@ -6,6 +6,8 @@ spring:
       password: password
     username: postgres
     password: password
+  liquibase:
+    contexts: dev
 
 logging:
   level:

@@ -7,11 +7,11 @@ databaseChangeLog:
             tableName: person
             columns:
               - column:
-                  name: keycloak_sub
+                  name: provider_id
                   value: '393b9e51-6703-4c14-b112-91c76bd1e1f9'
         - insert:
             tableName: person
             columns:
               - column:
-                  name: keycloak_sub
+                  name: provider_id
                   value: '78ee4340-93f0-4213-895d-f7b47cb6ee03'

@@ -9,14 +9,20 @@ execute code similarly regardless of environment using the wrapper Gradle script
 functionality in a Windows so results may vary.
 
 ## Table of Contents
-- [Pre-requisites](#pre-requisites)
+<!-- TOC -->
+  * [Table of Contents](#table-of-contents)
+  * [Pre-requisites](#pre-requisites)
     * [Technology Used](#technology-used)
     * [Environment](#environment)
     * [Schema Migrations](#schema-migrations)
-- [Building and Running](#building-and-running)
+  * [Building and Running](#building-and-running)
     * [Build](#build)
     * [Run](#run)
-- [Usage](#usage)
+  * [Usage](#usage)
+  * [Testing & Development](#testing--development)
+    * [Test Users](#test-users)
+    * [Testing endpoints from the CLI](#testing-endpoints-from-the-cli)
+<!-- TOC -->
 
 ## Pre-requisites
 
@@ -28,8 +34,9 @@ This project is expecting you to be using the following versions:
 | Build Tool             | Gradle         | 9.1.0     |
 | Language(s)            | Kotlin/Java    | 2.2.20/21 |
 | Framework              | Spring Boot    | 3.5.6     |
-| Database               | PostgreSQL     | 17.6      |
+| Database               | PostgreSQL     | 18.0      |
 | Schema Migration       | Liquibase      | 5.0.1     |
+| OAuth2.0 Server        | Keycloak       | 26.4.0    |
 | Continuous Integration | Github Actions | N/A       |
 | Continuous Deployment  | Github Actions | N/A       |
 
@@ -43,7 +50,7 @@ export BWA_PATH="/path/to/this/dir"
 
 You'll need to set up a data source, run the following command to configure your local environments PostgreSQL Docker container:
 ```shell
-./scripts/dev/build_local_env.sh
+./scripts/local/build_local_env.sh
 ```
 
 If you don't have Docker installed, follow the directions here to download docker on your system: https://docs.docker.com/engine/install/
@@ -94,3 +101,24 @@ java -jar $BWA_PATH/controller/build/libs/controller-<version number>.jar
 This server is intended to act as a starting point for other projects. You may interact with the limited number of
 endpoints provided in the boilerplate project, however functionality is going to be extremely limited. To get the most 
 use out of this codebase, you should fork it and make it your own.
+
+## Testing & Development
+
+### Test Users
+There are two default users that are autopopulated to assist with testing during local development. One user is an admin
+and the other is a readonly user
+
+| Username | Password |
+|----------|----------|
+| badmin   | password |
+| brain    | password |
+
+### Testing endpoints from the CLI
+During development, it might not be convenient to spin up a frontend. In order to interact with the API as an 
+authenticated user, you must enter your username and password, retrieve an authentication code from the main OAuth2.0 
+provider, redeem it for an access token, then use that token as a Bearer Token when sending requests to the API. 
+
+To alleviate this headache, you may use `./scripts/dev/authorized_curl.sh` to auto-authenticate as an admin user:
+```shell
+./scripts/dev/authorized_curl.sh -X POST 'http://localhost:8080/my/path'
+```

@@ -10,6 +10,7 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean
 import org.springframework.test.web.servlet.MockMvc
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get
 import site.boilerplate.entity.ServerProperties
+import site.boilerplate.repository.PersonRepository
 import site.boilerplate.repository.ServerPropertiesRepository
 
 @WebMvcTest(controllers = [HealthCheckController::class])
@@ -17,6 +18,9 @@ class HealthCheckControllerTest {
 
     @MockitoBean
     lateinit var serverPropertiesRepository: ServerPropertiesRepository
+
+    @MockitoBean
+    lateinit var personRepository: PersonRepository
 
     @Autowired
     lateinit var mockMvc: MockMvc

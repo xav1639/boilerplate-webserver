@@ -8,6 +8,12 @@ spring:
     password: password
   liquibase:
     contexts: dev
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:7080/realms/boilerplate-local
+          jwk-set-uri: http://localhost:7080/realms/boilerplate-local/protocol/openid-connect/certs
 
 logging:
   level:

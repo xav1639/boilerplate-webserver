@@ -15,5 +15,5 @@ class Person (
     val personId: Long = 0L,
 
     @Column
-    val keycloakSub: String
+    val providerId: String
 )

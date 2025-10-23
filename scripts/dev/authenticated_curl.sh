@@ -2,7 +2,6 @@
 set -e
 
 readonly RED='\033[31m'
-readonly GREEN='\033[32m'
 readonly NC='\033[0m'
 
 helpFunction() {
@@ -13,13 +12,9 @@ helpFunction() {
   exit 1
 }
 
-while getopts "h" opt
-do
-  case "$opt" in
-    h ) helpFunction ;;
-    ? )
-  esac
-done
+if [[ "$1" == "-h" ]] || [[ "$1" == "--help" ]]; then
+  helpFunction
+fi
 
 code_verifier=$(openssl rand -base64 32 | tr -d '=' | tr '+/' '-_')
 code_challenge=$(echo -n "$code_verifier" | openssl dgst -sha256 -binary | openssl base64 | tr -d '=' | tr '+/' '-_')

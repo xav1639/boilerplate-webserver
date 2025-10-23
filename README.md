@@ -43,14 +43,14 @@ This project is expecting you to be using the following versions:
 Newer versions of the above dependencies may be compatible, but no guarantees
 
 ### Environment
-Add the following to your `.bashrc` file (or equivalent), substituting actual pathes where applicable:
+Add the following to your `.bashrc` file (or equivalent), substituting actual paths where applicable:
 ```shell
 export BWA_PATH="/path/to/this/dir"
 ```
 
 You'll need to set up a data source, run the following command to configure your local environments PostgreSQL Docker container:
 ```shell
-./scripts/local/build_local_env.sh
+./scripts/dev/build_local_env.sh
 ```
 
 If you don't have Docker installed, follow the directions here to download docker on your system: https://docs.docker.com/engine/install/

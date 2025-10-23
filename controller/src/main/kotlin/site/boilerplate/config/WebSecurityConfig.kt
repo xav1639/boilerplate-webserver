@@ -10,6 +10,7 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.oauth2.jwt.JwtDecoder
 import org.springframework.security.oauth2.jwt.NimbusJwtDecoder
 import org.springframework.security.web.SecurityFilterChain
+import site.boilerplate.controller.Routes
 
 @Configuration
 @EnableWebSecurity
@@ -22,7 +23,10 @@ class WebSecurityConfig {
     fun securityFilterChain(
         http: HttpSecurity
     ): SecurityFilterChain = http
-        .authorizeHttpRequests { it.anyRequest().authenticated() }
+        .authorizeHttpRequests { it
+            .requestMatchers("${Routes.HEALTH}/**").permitAll()
+            .anyRequest().authenticated()
+        }
         .oauth2ResourceServer { it.jwt { } }
         .build()
 

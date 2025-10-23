@@ -18,7 +18,7 @@ class PersonController(
     private val personRepository: PersonRepository
 ) {
 
-    @GetMapping("/all")
+    @GetMapping(Routes.Person.ALL)
     fun getAllPersons(
         @AuthenticationPrincipal jwt: Jwt
     ): ResponseEntity<List<Person>> {

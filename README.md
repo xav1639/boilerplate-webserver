@@ -22,6 +22,10 @@ functionality in a Windows so results may vary.
   * [Testing & Development](#testing--development)
     * [Test Users](#test-users)
     * [Testing endpoints from the CLI](#testing-endpoints-from-the-cli)
+    * [Scripts](#scripts)
+      * [authenticated_curl.sh](#authenticated_curlsh)
+      * [build_local_env.sh](#build_local_envsh)
+      * [reset_db.sh](#reset_dbsh)
 <!-- TOC -->
 
 ## Pre-requisites
@@ -68,7 +72,7 @@ The important piece of the main changelog file is this:
   - includeAll:
       path: db/changelog/sql
 ```
-This tells Liquibase to scan the `db/changelog/sql` (relative to the main classpath of the data-source sub-project) 
+This tells Liquibase to scan the `db/changelog/sql` (relative to the main classpath of the data-source subproject) 
 directory for all migration scripts. Liquibase will read this directory in alphabetical order to determine which 
 migrations need to be run.
 
@@ -121,4 +125,25 @@ provider, redeem it for an access token, then use that token as a Bearer Token w
 To alleviate this headache, you may use `./scripts/dev/authorized_curl.sh` to auto-authenticate as an admin user:
 ```shell
 ./scripts/dev/authorized_curl.sh -X POST 'http://localhost:8080/my/path'
+```
+
+### Scripts
+Scripts are located in the `$BWA_PATH/scripts` folder. 
+
+#### authenticated_curl.sh
+Allows you to send requests to the API as an authenticated admin user
+```shell
+./scripts/dev/authenticated_curl.sh -X GET 'http://localhost:8080/my/path'
+```
+
+#### build_local_env.sh
+Builds your local environment including creating docker containers used by the API
+```shell
+./scripts/dev/build_local_env.sh
+```
+
+#### reset_db.sh
+Resets your database to clear all data. Useful when creating/testing new migrations, and you need to revert some changes
+```shell
+./scripts/dev/reset_db.sh
 ```

@@ -8,7 +8,6 @@ import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.RequestMapping
 import site.boilerplate.controller.Routes
 import site.boilerplate.logging.logger
-import site.boilerplate.repository.PersonRepository
 import site.boilerplate.repository.ServerPropertiesRepository
 
 @Controller
@@ -27,7 +26,7 @@ class HealthCheckController(
             .body(environment.getRequiredProperty("health-check.message"))
     }
 
-    @GetMapping("/db")
+    @GetMapping(Routes.Health.DB)
     fun dbHealthCheck(): ResponseEntity<String> {
         logger.info("Received db health check request")
 

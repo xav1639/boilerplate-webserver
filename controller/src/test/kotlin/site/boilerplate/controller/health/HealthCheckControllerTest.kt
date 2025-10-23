@@ -39,7 +39,7 @@ class HealthCheckControllerTest {
     @Test
     fun `The default message is returned when the repository returns an empty list`() {
         val response = mockMvc
-            .perform(get("${Routes.HEALTH}/db"))
+            .perform(get(Routes.Health.DB))
             .andReturn()
             .response
 
@@ -55,7 +55,7 @@ class HealthCheckControllerTest {
             .thenReturn(listOf(mockServerProperties))
 
         val response = mockMvc
-            .perform(get("${Routes.HEALTH}/db"))
+            .perform(get(Routes.Health.DB))
             .andReturn()
             .response
 

@@ -3,7 +3,7 @@ services:
   # DB instance for the main application
   db-primary:
     container_name: boilerplate-postgres
-    image: postgres:18-alpine
+    image: postgres:18.0-alpine3.22
     ports:
       - "5432:5432"
     environment:
@@ -14,7 +14,7 @@ services:
   # DB instance for OAuth2 Server
   db-keycloak:
     container_name: keycloak-postgres
-    image: postgres:18-alpine
+    image: postgres:18.0-alpine3.22
     ports:
       - "5431:5432"
     environment:

@@ -1,5 +1,6 @@
 package site.boilerplate.config
 
+import com.fasterxml.jackson.databind.util.Converter
 import com.nimbusds.jose.JOSEObjectType
 import com.nimbusds.jose.proc.DefaultJOSEObjectTypeVerifier
 import org.springframework.beans.factory.annotation.Value

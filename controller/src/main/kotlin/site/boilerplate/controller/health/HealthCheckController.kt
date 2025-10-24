@@ -11,13 +11,12 @@ import site.boilerplate.logging.logger
 import site.boilerplate.repository.ServerPropertiesRepository
 
 @Controller
-@RequestMapping(Routes.HEALTH)
 class HealthCheckController(
     private val environment: Environment,
     private val serverPropertiesRepository: ServerPropertiesRepository
 ) {
 
-    @GetMapping
+    @GetMapping(Routes.HEALTH)
     fun healthCheck(): ResponseEntity<String> {
         logger.info("Received health check request")
 

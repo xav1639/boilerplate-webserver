@@ -37,7 +37,7 @@ services:
       - "9000:9000"
     environment:
       KC_BOOTSTRAP_ADMIN_USERNAME: admin
-      KC_BOOTSTRAP_ADMIN_PASSWORD: password
+      KC_BOOTSTRAP_ADMIN_PASSWORD: P@55w0rD!
       KC_DB: postgres
       KC_DB_URL: jdbc:postgresql://db-keycloak:5432/keycloak-postgres
       KC_DB_USERNAME: keycloak-postgres

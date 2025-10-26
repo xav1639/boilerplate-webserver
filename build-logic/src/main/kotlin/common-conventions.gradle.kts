@@ -1,6 +1,8 @@
 plugins {
     kotlin("jvm")
     kotlin("plugin.spring")
+    kotlin("plugin.serialization")
+
     id("io.spring.dependency-management")
 }
 
@@ -22,6 +24,7 @@ val mockitoAgent = configurations.create("mockitoAgent")
 dependencies {
     // Kotlin
     implementation("org.jetbrains.kotlin:kotlin-reflect")
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0")
 
     // Test
     testImplementation("org.springframework.boot:spring-boot-starter-test")

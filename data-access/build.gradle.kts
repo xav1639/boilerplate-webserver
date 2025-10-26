@@ -14,11 +14,6 @@ dependencies {
 
     // Liquibase Schema Migration
     implementation("org.liquibase:liquibase-core:5.0.1")
-    constraints {
-        implementation("org.apache.commons:commons-lang3:3.19.0") {
-            because("CVE fix - Liquibase bundles vulnerable version")
-        }
-    }
 }
 
 tasks.bootJar {

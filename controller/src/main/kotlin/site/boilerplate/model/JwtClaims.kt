@@ -7,7 +7,7 @@ import kotlin.time.ExperimentalTime
 /**
  * WARNING: If you change the OAuth2.0 Provider from Keycloak this will probably break
  */
-open class JWTClaims {
+open class JwtClaims {
 
     open var sub: String? = null
 
@@ -54,7 +54,7 @@ open class JWTClaims {
     @OptIn(ExperimentalTime::class)
     override fun toString(): String {
         return """
-            JWTClaims(
+            JwtClaims(
                 sub=$sub, 
                 resourceAccess={
                     account={

@@ -1,48 +1,50 @@
-package site.boilerplate.config
+package site.boilerplate.resolver
 
-import org.springframework.context.annotation.Bean
-import org.springframework.context.annotation.Configuration
-import org.springframework.context.annotation.ScopedProxyMode
+import org.springframework.core.MethodParameter
 import org.springframework.security.core.context.SecurityContextHolder
 import org.springframework.security.oauth2.jwt.Jwt
-import org.springframework.web.context.annotation.RequestScope
+import org.springframework.stereotype.Component
+import org.springframework.web.bind.support.WebDataBinderFactory
+import org.springframework.web.context.request.NativeWebRequest
+import org.springframework.web.method.support.HandlerMethodArgumentResolver
+import org.springframework.web.method.support.ModelAndViewContainer
 import site.boilerplate.model.Account
-import site.boilerplate.model.JWTClaims
+import site.boilerplate.model.JwtClaims
 import site.boilerplate.model.RealmAccess
 import site.boilerplate.model.ResourceAccess
 import site.boilerplate.string.camelToSnakeCase
 import java.sql.Timestamp
 import kotlin.reflect.KMutableProperty1
 import kotlin.reflect.full.memberProperties
+import kotlin.text.replace
 
-/**
- * WARNING: If you change the OAuth2.0 Provider from Keycloak this will probably break
- *
- * If you add complex types to Keycloak responses, this will probably also break. Add
- * a new class type to the `when` block if you do.
- */
-@Configuration
-class JWTClaimsConfig {
+@Component
+class JwtClaimsArgumentResolver : HandlerMethodArgumentResolver {
 
-    @Bean
-    @RequestScope(proxyMode = ScopedProxyMode.TARGET_CLASS)
-    @Suppress("unchecked_cast")
-    fun jwtClaims(): JWTClaims {
+    override fun supportsParameter(
+        parameter: MethodParameter
+    ): Boolean = parameter.parameterType == JwtClaims::class.java
+
+    @Suppress("UNCHECKED_CAST")
+    override fun resolveArgument(
+        parameter: MethodParameter,
+        mavContainer: ModelAndViewContainer?,
+        webRequest: NativeWebRequest,
+        binderFactory: WebDataBinderFactory?
+    ): JwtClaims {
         val jwt = SecurityContextHolder
             .getContext()
             .authentication
             ?.principal as Jwt?
 
-        val jwtClaims = JWTClaims()
+        val jwtClaims = JwtClaims()
 
         jwt?.run {
             jwtClaims.apply {
-                JWTClaims::class.memberProperties.forEach {
+                JwtClaims::class.memberProperties.forEach {
                     var key = it.name.camelToSnakeCase()
 
-                    if (key == "allowed_origins") {
-                        key = key.replace("_", "-")
-                    }
+                    if (key == "allowed_origins") key = key.replace("_", "-")
 
                     val claimsValue = jwt.claims[key]
 

@@ -20,6 +20,7 @@ functionality in a Windows so results may vary.
     * [Run](#run)
   * [Usage](#usage)
   * [Testing & Development](#testing--development)
+    * [Functional Tests](#functional-tests)
     * [Test Users](#test-users)
     * [Testing endpoints from the CLI](#testing-endpoints-from-the-cli)
     * [Scripts](#scripts)
@@ -107,6 +108,36 @@ endpoints provided in the boilerplate project, however functionality is going to
 use out of this codebase, you should fork it and make it your own.
 
 ## Testing & Development
+
+### Functional Tests
+Functional tests start an actual instance of the controller with a live database and data. The functional tests 
+leverage JUnit5, Jupiter, Spring Boot Tests, RestAssured, and Testcontainers to allow for a dynamic and accurate 
+environment. 
+
+Add functional tests by adding test classes to the `functional-tests/src/test` directory. In general, the functional 
+tests should follow this general pattern:
+```kotlin
+@Test
+fun `I can retrieve all persons with a valid JWT token`() {
+    val accessToken = getAccessToken()
+
+    val response = Given {
+        contentType(ContentType.JSON)
+        header("Authorization", "Bearer $accessToken")
+    } When {
+        get(Routes.Person.ALL)
+    } Then {
+        statusCode(200)
+    } Extract {
+        asString()
+    }
+
+    val personsList = Json
+        .decodeFromString<List<Person>>(response)
+
+    personsList.size shouldBe 2
+}
+```
 
 ### Test Users
 There are two default users that are autopopulated to assist with testing during local development. One user is an admin

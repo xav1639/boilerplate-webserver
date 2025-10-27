@@ -9,14 +9,25 @@ execute code similarly regardless of environment using the wrapper Gradle script
 functionality in a Windows so results may vary.
 
 ## Table of Contents
-- [Pre-requisites](#pre-requisites)
+<!-- TOC -->
+  * [Table of Contents](#table-of-contents)
+  * [Pre-requisites](#pre-requisites)
     * [Technology Used](#technology-used)
     * [Environment](#environment)
     * [Schema Migrations](#schema-migrations)
-- [Building and Running](#building-and-running)
+  * [Building and Running](#building-and-running)
     * [Build](#build)
     * [Run](#run)
-- [Usage](#usage)
+  * [Usage](#usage)
+  * [Testing & Development](#testing--development)
+    * [Functional Tests](#functional-tests)
+    * [Test Users](#test-users)
+    * [Testing endpoints from the CLI](#testing-endpoints-from-the-cli)
+    * [Scripts](#scripts)
+      * [authenticated_curl.sh](#authenticated_curlsh)
+      * [build_local_env.sh](#build_local_envsh)
+      * [reset_db.sh](#reset_dbsh)
+<!-- TOC -->
 
 ## Pre-requisites
 
@@ -28,15 +39,16 @@ This project is expecting you to be using the following versions:
 | Build Tool             | Gradle         | 9.1.0     |
 | Language(s)            | Kotlin/Java    | 2.2.20/21 |
 | Framework              | Spring Boot    | 3.5.6     |
-| Database               | PostgreSQL     | 17.6      |
+| Database               | PostgreSQL     | 18.0      |
 | Schema Migration       | Liquibase      | 5.0.1     |
+| OAuth2.0 Server        | Keycloak       | 26.4.0    |
 | Continuous Integration | Github Actions | N/A       |
 | Continuous Deployment  | Github Actions | N/A       |
 
 Newer versions of the above dependencies may be compatible, but no guarantees
 
 ### Environment
-Add the following to your `.bashrc` file (or equivalent), substituting actual pathes where applicable:
+Add the following to your `.bashrc` file (or equivalent), substituting actual paths where applicable:
 ```shell
 export BWA_PATH="/path/to/this/dir"
 ```
@@ -61,7 +73,7 @@ The important piece of the main changelog file is this:
   - includeAll:
       path: db/changelog/sql
 ```
-This tells Liquibase to scan the `db/changelog/sql` (relative to the main classpath of the data-source sub-project) 
+This tells Liquibase to scan the `db/changelog/sql` (relative to the main classpath of the data-source subproject) 
 directory for all migration scripts. Liquibase will read this directory in alphabetical order to determine which 
 migrations need to be run.
 
@@ -94,3 +106,75 @@ java -jar $BWA_PATH/controller/build/libs/controller-<version number>.jar
 This server is intended to act as a starting point for other projects. You may interact with the limited number of
 endpoints provided in the boilerplate project, however functionality is going to be extremely limited. To get the most 
 use out of this codebase, you should fork it and make it your own.
+
+## Testing & Development
+
+### Functional Tests
+Functional tests start an actual instance of the controller with a live database and data. The functional tests 
+leverage JUnit5, Jupiter, Spring Boot Tests, RestAssured, and Testcontainers to allow for a dynamic and accurate 
+environment. 
+
+Add functional tests by adding test classes to the `functional-tests/src/test` directory. In general, the functional 
+tests should follow this general pattern:
+```kotlin
+@Test
+fun `I can retrieve all persons with a valid JWT token`() {
+    val accessToken = getAccessToken()
+
+    val response = Given {
+        contentType(ContentType.JSON)
+        header("Authorization", "Bearer $accessToken")
+    } When {
+        get(Routes.Person.ALL)
+    } Then {
+        statusCode(200)
+    } Extract {
+        asString()
+    }
+
+    val personsList = Json
+        .decodeFromString<List<Person>>(response)
+
+    personsList.size shouldBe 2
+}
+```
+
+### Test Users
+There are two default users that are autopopulated to assist with testing during local development. One user is an admin
+and the other is a readonly user
+
+| Username | Password |
+|----------|----------|
+| badmin   | password |
+| brain    | password |
+
+### Testing endpoints from the CLI
+During development, it might not be convenient to spin up a frontend. In order to interact with the API as an 
+authenticated user, you must enter your username and password, retrieve an authentication code from the main OAuth2.0 
+provider, redeem it for an access token, then use that token as a Bearer Token when sending requests to the API. 
+
+To alleviate this headache, you may use `./scripts/dev/authorized_curl.sh` to auto-authenticate as an admin user:
+```shell
+./scripts/dev/authorized_curl.sh -X POST 'http://localhost:8080/my/path'
+```
+
+### Scripts
+Scripts are located in the `$BWA_PATH/scripts` folder. 
+
+#### authenticated_curl.sh
+Allows you to send requests to the API as an authenticated admin user
+```shell
+./scripts/dev/authenticated_curl.sh -X GET 'http://localhost:8080/my/path'
+```
+
+#### build_local_env.sh
+Builds your local environment including creating docker containers used by the API
+```shell
+./scripts/dev/build_local_env.sh
+```
+
+#### reset_db.sh
+Resets your database to clear all data. Useful when creating/testing new migrations, and you need to revert some changes
+```shell
+./scripts/dev/reset_db.sh
+```

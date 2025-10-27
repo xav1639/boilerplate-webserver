@@ -1,3 +1,7 @@
 databaseChangeLog:
   - includeAll:
-      path: db/changelog/sql
+      path: db/changelog/sql/migration
+
+  - includeAll:
+      path: db/changelog/sql/local-data
+      context: dev

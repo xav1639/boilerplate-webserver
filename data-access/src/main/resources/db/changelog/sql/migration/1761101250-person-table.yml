@@ -1,0 +1,19 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1761101250-person-table
+      author: developer-one
+      changes:
+        - createTable:
+            tableName: person
+            columns:
+              - column:
+                  name: person_id
+                  type: bigserial
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: provider_id
+                  type: text
+                  constraints:
+                    nullable: false

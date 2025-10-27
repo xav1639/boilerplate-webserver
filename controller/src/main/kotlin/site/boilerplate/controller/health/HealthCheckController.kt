@@ -5,6 +5,8 @@ import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
 import org.springframework.stereotype.Controller
 import org.springframework.web.bind.annotation.GetMapping
+import org.springframework.web.bind.annotation.RequestMapping
+import site.boilerplate.controller.Routes
 import site.boilerplate.logging.logger
 import site.boilerplate.repository.ServerPropertiesRepository
 
@@ -14,7 +16,7 @@ class HealthCheckController(
     private val serverPropertiesRepository: ServerPropertiesRepository
 ) {
 
-    @GetMapping("/health")
+    @GetMapping(Routes.HEALTH)
     fun healthCheck(): ResponseEntity<String> {
         logger.info("Received health check request")
 
@@ -23,7 +25,7 @@ class HealthCheckController(
             .body(environment.getRequiredProperty("health-check.message"))
     }
 
-    @GetMapping("/health/db")
+    @GetMapping(Routes.Health.DB)
     fun dbHealthCheck(): ResponseEntity<String> {
         logger.info("Received db health check request")
 

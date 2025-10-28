@@ -3,7 +3,7 @@ health-check:
 
 spring:
   liquibase:
-    change-log: classpath:/db/changelog/db.changelog-sql.yml
+    change-log: classpath:/db/changelog/db.changelog-sql.yaml
   datasource:
     hikari:
       maximum-pool-size: 10

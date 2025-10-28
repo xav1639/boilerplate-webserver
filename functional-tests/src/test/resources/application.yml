@@ -1,6 +1,0 @@
-health-check:
-  message: Hello, World!
-
-spring:
-  liquibase:
-    change-log: classpath:/db/changelog/db.changelog-sql.yml

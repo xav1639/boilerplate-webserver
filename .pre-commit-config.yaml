@@ -1,0 +1,21 @@
+repos:
+  - repo: local
+    hooks:
+      - id: ktlint
+        name: ktlint
+        description: Runs `ktlint` on modified .kt and .kts files
+        language: script
+        entry: scripts/ci/ktlint.sh
+        files: \.kt
+      - id: detekt
+        name: detekt
+        description: Runs `detekt` on modified .kt and .kts files
+        language: script
+        entry: scripts/ci/detekt.sh
+        files: \.kt
+      - id: commitlint
+        name: commitlint
+        description: Validates commit message format
+        language: script
+        entry: scripts/ci/commitlint.sh
+        stages: [commit-msg]

@@ -12,13 +12,10 @@ import site.boilerplate.repository.PersonRepository
 
 @Controller
 class PersonController(
-    private val personRepository: PersonRepository
+    private val personRepository: PersonRepository,
 ) {
-
     @GetMapping(Routes.Person.ALL)
-    fun getAllPersons(
-        jwtClaims: JwtClaims
-    ): ResponseEntity<List<Person>> {
+    fun getAllPersons(jwtClaims: JwtClaims): ResponseEntity<List<Person>> {
         logger.info("Request received from ${jwtClaims.email} to fetch all persons")
 
         val persons = personRepository.findAll()

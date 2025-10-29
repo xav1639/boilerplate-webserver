@@ -50,3 +50,6 @@ replay_pid*
 
 # IntelliJ
 .idea
+
+# Dependency directories
+node_modules/

@@ -20,6 +20,8 @@ functionality in a Windows so results may vary.
     * [Run](#run)
   * [Usage](#usage)
   * [Testing & Development](#testing--development)
+    * [Pre-Commit Hooks](#pre-commit-hooks)
+    * [Commits](#commits)
     * [Functional Tests](#functional-tests)
     * [Test Users](#test-users)
     * [Testing endpoints from the CLI](#testing-endpoints-from-the-cli)
@@ -42,6 +44,8 @@ This project is expecting you to be using the following versions:
 | Database               | PostgreSQL     | 18.0      |
 | Schema Migration       | Liquibase      | 5.0.1     |
 | OAuth2.0 Server        | Keycloak       | 26.4.0    |
+| Linter                 | Ktlint         | 1.7.1     |
+| Code Analysis          | Detekt         | 1.23.7    |
 | Continuous Integration | Github Actions | N/A       |
 | Continuous Deployment  | Github Actions | N/A       |
 
@@ -66,7 +70,7 @@ language options (XML, YAML, JSON, and SQL are available) for managing DDL chang
 PostgreSQL is not right for their project, Liquibase allows for a seamless transition between data sources. In addition
 to DB agnostic language options, Liquibase also does a fine job at handling multiple data source.
 
-The main schema migration file is located at `$BWA_PATH/data-access/src/main/resources/db/changelog/db.changelog-sql.yml`
+The main schema migration file is located at `$BWA_PATH/data-access/src/main/resources/db/changelog/db.changelog-sql.yaml`
 
 The important piece of the main changelog file is this:
 ```yaml
@@ -78,10 +82,10 @@ directory for all migration scripts. Liquibase will read this directory in alpha
 migrations need to be run.
 
 To maintain parity with the pattern already set up and to avoid any conflicts with other developers, you should name
-your migration scripts in the following format: `<current unix timestamp>-<feature description>.yml`. The ID for your
+your migration scripts in the following format: `<current unix timestamp>-<feature description>.yaml`. The ID for your
 changeset should be the same as the name of the file. 
 
-For example, here is a snippet of `1759810261-server-properties.yml`:
+For example, here is a snippet of `1759810261-server-properties.yaml`:
 ```yaml
 databaseChangeLog:
   - changeSet:
@@ -108,6 +112,49 @@ endpoints provided in the boilerplate project, however functionality is going to
 use out of this codebase, you should fork it and make it your own.
 
 ## Testing & Development
+
+### Pre-Commit Hooks
+Pre-Commit hooks are executed using the [pre-commit framework](https://pre-commit.com/) and configuration can be managed in 
+`./.pre-commit-config.yaml` file. Any relevant scripts can be found in `./scripts/ci/`
+
+`pre-commit` is a python package that can be installed using the following:
+```shell
+pip install pre-commit
+```
+
+You must have `ktlint` and `detekt` installed. On Linux, run the following to install:
+```shell
+curl -sSLO https://github.com/pinterest/ktlint/releases/download/1.7.1/ktlint && chmod a+x ktlint && sudo mv ktlint /usr/local/bin/
+```
+```shell
+sdk install detekt
+```
+
+Verify the installation of the above using:
+```shell
+pre-commit --version
+ktlint --version
+detekt --version
+```
+
+In addition to linting kotlin files, commit messages must follow the [conventional commits](https://www.conventionalcommits.org/en/v1.0.0/) specification.
+
+We'll need to install some node packages to get the commit linter functional:
+```shell
+npm install
+```
+
+Once the above packages are installed, generate the appropriate Git hooks by running the following:
+```shell
+pre-commit install
+pre-commit install --hook-type commit-msg
+```
+
+### Commits
+Commit messages must follow the [conventional commits](https://www.conventionalcommits.org/en/v1.0.0) specification
+
+To make this easier to do, you may use `npx cz` and follow prompts. If using a ticketing system, use the ticket number
+as the issue number.
 
 ### Functional Tests
 Functional tests start an actual instance of the controller with a live database and data. The functional tests 

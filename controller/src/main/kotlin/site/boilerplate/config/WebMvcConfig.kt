@@ -8,13 +8,10 @@ import site.boilerplate.resolver.JwtClaimsArgumentResolver
 
 @Configuration
 class WebMvcConfig : WebMvcConfigurer {
-
     @Autowired
     lateinit var jwtClaimsArgumentResolver: JwtClaimsArgumentResolver
 
-    override fun addArgumentResolvers(
-        resolvers: MutableList<HandlerMethodArgumentResolver?>
-    ) {
+    override fun addArgumentResolvers(resolvers: MutableList<HandlerMethodArgumentResolver?>) {
         resolvers.add(jwtClaimsArgumentResolver)
         super.addArgumentResolvers(resolvers)
     }

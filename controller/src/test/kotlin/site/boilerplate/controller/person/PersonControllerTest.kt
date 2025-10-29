@@ -22,7 +22,6 @@ import site.boilerplate.repository.PersonRepository
 @AutoConfigureMockMvc
 @WebMvcTest(controllers = [PersonController::class])
 class PersonControllerTest {
-
     @MockitoBean
     lateinit var personRepository: PersonRepository
 
@@ -32,20 +31,21 @@ class PersonControllerTest {
     @Test
     @WithMockUser
     fun `I receive a valid response size when requesting all person entities`() {
-        val persons = listOf(
-            Person(providerId = "provider-id-1"),
-            Person(providerId = "provider-id-2")
-        )
+        val persons =
+            listOf(
+                Person(providerId = "provider-id-1"),
+                Person(providerId = "provider-id-2"),
+            )
 
         `when`(personRepository.findAll())
             .thenReturn(persons)
 
-        val response = mockMvc
-            .get(Routes.Person.ALL) {
-                with(jwt())
-            }
-            .andReturn()
-            .response
+        val response =
+            mockMvc
+                .get(Routes.Person.ALL) {
+                    with(jwt())
+                }.andReturn()
+                .response
 
         val personsResponse = Json.decodeFromString<List<Person>>(response.contentAsString)
 
@@ -59,12 +59,12 @@ class PersonControllerTest {
     @Test
     @WithMockUser
     fun `I receive an empty response when requesting all persons and there are none`() {
-        val response = mockMvc
-            .get(Routes.Person.ALL) {
-                with(jwt())
-            }
-            .andReturn()
-            .response
+        val response =
+            mockMvc
+                .get(Routes.Person.ALL) {
+                    with(jwt())
+                }.andReturn()
+                .response
 
         val personsResponse = Json.decodeFromString<List<Person>>(response.contentAsString)
 
@@ -74,10 +74,11 @@ class PersonControllerTest {
 
     @Test
     fun `I receive a 401 when I make a request for all persons without being authenticated`() {
-        val response = mockMvc
-            .perform(get(Routes.Person.ALL))
-            .andReturn()
-            .response
+        val response =
+            mockMvc
+                .perform(get(Routes.Person.ALL))
+                .andReturn()
+                .response
 
         response.status shouldBe HttpStatus.UNAUTHORIZED.value()
     }

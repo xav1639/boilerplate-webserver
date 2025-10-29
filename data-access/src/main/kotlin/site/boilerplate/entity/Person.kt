@@ -8,14 +8,12 @@ import jakarta.persistence.Table
 import kotlinx.serialization.Serializable
 
 @Entity
-@Table
 @Serializable
-class Person (
-
+@Table
+class Person(
     @Id
     @GeneratedValue
     val personId: Long = 0L,
-
     @Column
-    val providerId: String
+    val providerId: String,
 )

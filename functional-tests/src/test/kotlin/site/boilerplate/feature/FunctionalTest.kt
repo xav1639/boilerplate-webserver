@@ -11,10 +11,9 @@ import site.boilerplate.Application
 
 @SpringBootTest(
     classes = [Application::class],
-    webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT
+    webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
 )
 abstract class FunctionalTest {
-
     @LocalServerPort
     protected var port: Int = 0
 
@@ -24,18 +23,22 @@ abstract class FunctionalTest {
         RestAssured.baseURI = "http://localhost"
     }
 
-    fun getAccessToken(): String = RestAssured.given()
-        .contentType(ContentType.URLENC)
-        .formParam("grant_type", "password")
-        .formParam("client_id", "boilerplate-functional-test-client")
-        .formParam("username", "badmin")
-        .formParam("password", "password")
-        .post("${TestContainers.keycloakContainer.authServerUrl}/realms/boilerplate-functional-test/protocol/openid-connect/token")
-        .body
-        .jsonPath()
-        .getString("access_token")
+    fun getAccessToken(): String =
+        RestAssured
+            .given()
+            .contentType(ContentType.URLENC)
+            .formParam("grant_type", "password")
+            .formParam("client_id", "boilerplate-functional-test-client")
+            .formParam("username", "badmin")
+            .formParam("password", "password")
+            .post("${TestContainers.keycloakContainer.authServerUrl}${TOKEN_PATH}")
+            .body
+            .jsonPath()
+            .getString("access_token")
 
     companion object {
+        private const val TOKEN_PATH = "/realms/boilerplate-functional-test/protocol/openid-connect/token"
+
         @JvmStatic
         @DynamicPropertySource
         fun configureProperties(registry: DynamicPropertyRegistry) {

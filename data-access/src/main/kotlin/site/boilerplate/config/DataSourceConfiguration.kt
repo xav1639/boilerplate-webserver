@@ -8,11 +8,11 @@ import org.springframework.context.annotation.Configuration
 
 @Configuration(proxyBeanMethods = false)
 class DataSourceConfiguration {
-
     @Bean
     @ConfigurationProperties("spring.datasource.hikari")
-    fun dataSource(): HikariDataSource = DataSourceBuilder
-        .create()
-        .type(HikariDataSource::class.java)
-        .build()
+    fun dataSource(): HikariDataSource =
+        DataSourceBuilder
+            .create()
+            .type(HikariDataSource::class.java)
+            .build()
 }

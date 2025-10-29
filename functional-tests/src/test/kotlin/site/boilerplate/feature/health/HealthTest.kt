@@ -8,7 +8,6 @@ import site.boilerplate.controller.Routes
 import site.boilerplate.feature.FunctionalTest
 
 class HealthTest : FunctionalTest() {
-
     @Test
     fun `I can make a request to the health check endpoint unauthenticated`() {
         When {
@@ -16,11 +15,12 @@ class HealthTest : FunctionalTest() {
         } Then {
             statusCode(200)
 
-            val responseBody = this
-                .extract()
-                .response()
-                .body
-                .asString()
+            val responseBody =
+                this
+                    .extract()
+                    .response()
+                    .body
+                    .asString()
 
             responseBody shouldBe "Hello, World!"
         }

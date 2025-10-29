@@ -12,26 +12,26 @@ import site.boilerplate.controller.Routes
 import site.boilerplate.entity.Person
 import site.boilerplate.feature.FunctionalTest
 
-
 class PersonTest : FunctionalTest() {
-
     @Test
     fun `I can retrieve all persons with a valid JWT token`() {
         val accessToken = getAccessToken()
 
-        val response = Given {
-            contentType(ContentType.JSON)
-            header("Authorization", "Bearer $accessToken")
-        } When {
-            get(Routes.Person.ALL)
-        } Then {
-            statusCode(200)
-        } Extract {
-            asString()
-        }
+        val response =
+            Given {
+                contentType(ContentType.JSON)
+                header("Authorization", "Bearer $accessToken")
+            } When {
+                get(Routes.Person.ALL)
+            } Then {
+                statusCode(200)
+            } Extract {
+                asString()
+            }
 
-        val personsList = Json
-            .decodeFromString<List<Person>>(response)
+        val personsList =
+            Json
+                .decodeFromString<List<Person>>(response)
 
         personsList.size shouldBe 2
     }

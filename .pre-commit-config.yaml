@@ -6,13 +6,13 @@ repos:
         description: Runs `ktlint` on modified .kt and .kts files
         language: script
         entry: scripts/ci/ktlint.sh
-        files: \.kt
+        files: \.(kt|kts)$
       - id: detekt
         name: detekt
         description: Runs `detekt` on modified .kt and .kts files
         language: script
         entry: scripts/ci/detekt.sh
-        files: \.kt
+        files: \.(kt|kts)$
       - id: commitlint
         name: commitlint
         description: Validates commit message format

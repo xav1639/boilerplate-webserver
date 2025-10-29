@@ -8,7 +8,6 @@ import kotlin.time.ExperimentalTime
  * WARNING: If you change the OAuth2.0 Provider from Keycloak this will probably break
  */
 open class JwtClaims {
-
     open var sub: String? = null
 
     open var resourceAccess: ResourceAccess? = null
@@ -52,49 +51,48 @@ open class JwtClaims {
     open var email: String? = null
 
     @OptIn(ExperimentalTime::class)
-    override fun toString(): String {
-        return """
-            JwtClaims(
-                sub=$sub, 
-                resourceAccess={
-                    account={
-                        roles=${resourceAccess?.account?.roles}
-                    }
-                },
-                emailVerified=$emailVerified,
-                allowedOrigins=$allowedOrigins,
-                iss=$iss,
-                typ=$typ,
-                preferredUsername=$preferredUsername,
-                givenName=$givenName,
-                sid=$sid,
-                aud=$aud,
-                acr=$acr,
-                realmAccess={
-                    roles=${realmAccess?.roles},
-                },
-                azp=$azp,
-                authTime=$authTime,
-                scope=$scope,
-                name=$name,
-                exp=$exp,
-                iat=$iat,
-                familyName=$familyName,
-                jti=$jti,
-                email=$email
-            )
+    override fun toString(): String =
+        """
+        JwtClaims(
+            sub=$sub, 
+            resourceAccess={
+                account={
+                    roles=${resourceAccess?.account?.roles}
+                }
+            },
+            emailVerified=$emailVerified,
+            allowedOrigins=$allowedOrigins,
+            iss=$iss,
+            typ=$typ,
+            preferredUsername=$preferredUsername,
+            givenName=$givenName,
+            sid=$sid,
+            aud=$aud,
+            acr=$acr,
+            realmAccess={
+                roles=${realmAccess?.roles},
+            },
+            azp=$azp,
+            authTime=$authTime,
+            scope=$scope,
+            name=$name,
+            exp=$exp,
+            iat=$iat,
+            familyName=$familyName,
+            jti=$jti,
+            email=$email
+        )
         """.trimIndent()
-    }
 }
 
 class Account(
-    val roles: List<String>
+    val roles: List<String>,
 )
 
 class RealmAccess(
-    val roles: List<String>
+    val roles: List<String>,
 )
 
 class ResourceAccess(
-    val account: Account
+    val account: Account,
 )

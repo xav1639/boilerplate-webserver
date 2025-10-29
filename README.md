@@ -121,7 +121,7 @@ Pre-Commit hooks are executed using the [pre-commit framework](https://pre-commi
 pip install pre-commit
 ```
 
-You must have `ktlint`, `detekt` installed. On Linux, run the following to install:
+You must have `ktlint` and `detekt` installed. On Linux, run the following to install:
 ```shell
 curl -sSLO https://github.com/pinterest/ktlint/releases/download/1.7.1/ktlint && chmod a+x ktlint && sudo mv ktlint /usr/local/bin/
 ```

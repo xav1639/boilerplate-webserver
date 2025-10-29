@@ -16,32 +16,33 @@ import site.boilerplate.controller.Routes
 @Configuration
 @EnableWebSecurity
 class WebSecurityConfig {
-
     @Value($$"${spring.security.oauth2.resourceserver.jwt.issuer-uri}")
     lateinit var issuerUri: String
 
     @Bean
-    fun securityFilterChain(
-        http: HttpSecurity
-    ): SecurityFilterChain = http
-        .authorizeHttpRequests { it
-            .requestMatchers("${Routes.HEALTH}/**").permitAll()
-            .anyRequest().authenticated()
-        }
-        .oauth2ResourceServer { it.jwt { } }
-        .build()
+    fun securityFilterChain(http: HttpSecurity): SecurityFilterChain =
+        http
+            .authorizeHttpRequests {
+                it
+                    .requestMatchers("${Routes.HEALTH}/**")
+                    .permitAll()
+                    .anyRequest()
+                    .authenticated()
+            }.oauth2ResourceServer { it.jwt { } }
+            .build()
 
     @Bean
-    fun jwtDecoder(): JwtDecoder = NimbusJwtDecoder
-        .withIssuerLocation(issuerUri)
-        .jwtProcessorCustomizer {
-            it.jwsTypeVerifier = DefaultJOSEObjectTypeVerifier(
-                JOSEObjectType(AT_JWT)
-            )
-        }
-        .build()
+    fun jwtDecoder(): JwtDecoder =
+        NimbusJwtDecoder
+            .withIssuerLocation(issuerUri)
+            .jwtProcessorCustomizer {
+                it.jwsTypeVerifier =
+                    DefaultJOSEObjectTypeVerifier(
+                        JOSEObjectType(AT_JWT),
+                    )
+            }.build()
 
     companion object {
-        private const val AT_JWT="at+jwt"
+        private const val AT_JWT = "at+jwt"
     }
 }

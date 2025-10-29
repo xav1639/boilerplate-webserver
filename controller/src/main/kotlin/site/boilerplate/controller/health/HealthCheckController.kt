@@ -13,9 +13,8 @@ import site.boilerplate.repository.ServerPropertiesRepository
 @Controller
 class HealthCheckController(
     private val environment: Environment,
-    private val serverPropertiesRepository: ServerPropertiesRepository
+    private val serverPropertiesRepository: ServerPropertiesRepository,
 ) {
-
     @GetMapping(Routes.HEALTH)
     fun healthCheck(): ResponseEntity<String> {
         logger.info("Received health check request")
@@ -36,7 +35,7 @@ class HealthCheckController(
                     .findAll()
                     .firstOrNull()
                     ?.healthCheckResponseMessage
-                    ?: "No health check response message found in the `server_properties` table"
+                    ?: "No health check response message found in the `server_properties` table",
             )
     }
 

@@ -6,14 +6,15 @@ import org.springframework.http.ResponseEntity
 import org.springframework.stereotype.Controller
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.RequestMapping
+import org.springframework.web.bind.annotation.RestController
 import site.boilerplate.controller.Routes
 import site.boilerplate.logging.logger
 import site.boilerplate.repository.ServerPropertiesRepository
 
-@Controller
+@RestController
 class HealthCheckController(
     private val environment: Environment,
-    private val serverPropertiesRepository: ServerPropertiesRepository,
+    private val serverPropertiesRepository: ServerPropertiesRepository
 ) {
     @GetMapping(Routes.HEALTH)
     fun healthCheck(): ResponseEntity<String> {
@@ -35,7 +36,7 @@ class HealthCheckController(
                     .findAll()
                     .firstOrNull()
                     ?.healthCheckResponseMessage
-                    ?: "No health check response message found in the `server_properties` table",
+                    ?: "No health check response message found in the `server_properties` table"
             )
     }
 

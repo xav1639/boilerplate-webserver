@@ -1,3 +1,8 @@
+logging:
+  level:
+    site:
+      boilerplate: debug
+
 spring:
   datasource:
     hikari:
@@ -14,7 +19,8 @@ spring:
         jwt:
           issuer-uri: http://localhost:7080/realms/boilerplate-local
 
-logging:
-  level:
-    site:
-      boilerplate: debug
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true

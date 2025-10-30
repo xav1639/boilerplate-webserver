@@ -28,7 +28,7 @@ class JwtClaimsArgumentResolver : HandlerMethodArgumentResolver {
         parameter: MethodParameter,
         mavContainer: ModelAndViewContainer?,
         webRequest: NativeWebRequest,
-        binderFactory: WebDataBinderFactory?,
+        binderFactory: WebDataBinderFactory?
     ): JwtClaims {
         val jwtClaims = JwtClaims()
 
@@ -49,7 +49,7 @@ class JwtClaimsArgumentResolver : HandlerMethodArgumentResolver {
                 writeToJwtClaims(
                     claimsValue = claimsValue,
                     jwtClaims = jwtClaims,
-                    property = it,
+                    property = it
                 )
             }
         }
@@ -61,7 +61,7 @@ class JwtClaimsArgumentResolver : HandlerMethodArgumentResolver {
     private fun writeToJwtClaims(
         claimsValue: Any?,
         jwtClaims: JwtClaims,
-        property: KProperty1<JwtClaims, *>,
+        property: KProperty1<JwtClaims, *>
     ) {
         if (claimsValue != null && property is KMutableProperty1<*, *>) {
             val valueToWrite =
@@ -72,7 +72,7 @@ class JwtClaimsArgumentResolver : HandlerMethodArgumentResolver {
                         claimsValue as Map<String, Any>
 
                         RealmAccess(
-                            roles = claimsValue["roles"] as List<String>,
+                            roles = claimsValue["roles"] as List<String>
                         )
                     }
                     ResourceAccess::class -> {
@@ -84,8 +84,8 @@ class JwtClaimsArgumentResolver : HandlerMethodArgumentResolver {
                         ResourceAccess(
                             account =
                                 Account(
-                                    roles = roles,
-                                ),
+                                    roles = roles
+                                )
                         )
                     }
                     else -> claimsValue

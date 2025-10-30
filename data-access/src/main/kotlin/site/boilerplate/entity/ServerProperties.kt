@@ -15,5 +15,5 @@ class ServerProperties(
     @GeneratedValue
     val serverPropertiesId: Long = 0L,
     @Column
-    val healthCheckResponseMessage: String,
+    val healthCheckResponseMessage: String
 )

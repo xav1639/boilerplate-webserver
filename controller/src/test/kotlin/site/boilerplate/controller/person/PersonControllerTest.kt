@@ -34,7 +34,7 @@ class PersonControllerTest {
         val persons =
             listOf(
                 Person(providerId = "provider-id-1"),
-                Person(providerId = "provider-id-2"),
+                Person(providerId = "provider-id-2")
             )
 
         `when`(personRepository.findAll())

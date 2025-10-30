@@ -11,7 +11,7 @@ import site.boilerplate.Application
 
 @SpringBootTest(
     classes = [Application::class],
-    webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
+    webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT
 )
 abstract class FunctionalTest {
     @LocalServerPort

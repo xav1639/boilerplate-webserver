@@ -86,13 +86,13 @@ open class JwtClaims {
 }
 
 class Account(
-    val roles: List<String>,
+    val roles: List<String>
 )
 
 class RealmAccess(
-    val roles: List<String>,
+    val roles: List<String>
 )
 
 class ResourceAccess(
-    val account: Account,
+    val account: Account
 )

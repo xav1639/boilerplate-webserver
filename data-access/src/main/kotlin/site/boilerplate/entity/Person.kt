@@ -15,5 +15,5 @@ class Person(
     @GeneratedValue
     val personId: Long = 0L,
     @Column
-    val providerId: String,
+    val providerId: String
 )

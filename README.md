@@ -46,6 +46,7 @@ This project is expecting you to be using the following versions:
 | OAuth2.0 Server        | Keycloak       | 26.4.0    |
 | Linter                 | Ktlint         | 1.7.1     |
 | Code Analysis          | Detekt         | 1.23.7    |
+| API Documentation      | OpenAPI        | 3.1.0     |
 | Continuous Integration | Github Actions | N/A       |
 | Continuous Deployment  | Github Actions | N/A       |
 
@@ -225,3 +226,6 @@ Resets your database to clear all data. Useful when creating/testing new migrati
 ```shell
 ./scripts/dev/reset_db.sh
 ```
+
+### Swagger Documentation
+Swagger documentation is available at `http://localhost:8080/swagger-ui/index.html`

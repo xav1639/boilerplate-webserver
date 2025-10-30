@@ -11,3 +11,9 @@ spring:
       idle-timeout: 300000 # 5 minutes
       max-lifetime: 1800000 # 30 minutes
       connection-timeout: 10000 # 10 seconds
+
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false

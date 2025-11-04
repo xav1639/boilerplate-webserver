@@ -4,14 +4,19 @@ on:
     branches:
       - main
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   linter:
     runs-on: ubuntu-22.04
-    defaults:
-      run:
-        working-directory: scripts/ci
     steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
       - name: Run ktlint script
-        run: ./ktlint.sh
+        run: ./scripts/ci/ktlint.sh
+
       - name: Run detekt script
-        run: ./detekt.sh
+        run: ./scripts/ci/detekt.sh

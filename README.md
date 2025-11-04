@@ -135,7 +135,7 @@ Verify the installation of the above using:
 ```shell
 pre-commit --version
 ktlint --version
-detekt --version
+detekt-cli --version
 ```
 
 In addition to linting kotlin files, commit messages must follow the [conventional commits](https://www.conventionalcommits.org/en/v1.0.0/) specification.

@@ -9,7 +9,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  linter:
+  ktlint:
     runs-on: ubuntu-22.04
     steps:
       - name: Checkout code
@@ -23,14 +23,18 @@ jobs:
 
       - name: Run ktlint script
         run: ./scripts/ci/ktlint.sh
-        continue-on-error: true
+
+  detekt:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
 
       - name: Install detekt
         run: |
           curl -sSLO https://github.com/detekt/detekt/releases/download/v1.23.8/detekt-cli-1.23.8.zip && \
           unzip detekt-cli-1.23.8.zip && \
-          ./detekt-cli-1.23.8/bin/detekt-cli --help
+          sudo install detekt-cli-*/bin/detekt-cli /usr/local/bin/
 
       - name: Run detekt script
         run: ./scripts/ci/detekt.sh
-        continue-on-error: true

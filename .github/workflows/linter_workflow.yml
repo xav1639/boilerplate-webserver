@@ -1,8 +1,6 @@
 name: linter_workflow.yml
 on:
   pull_request:
-    types:
-      - opened
     branches:
       - main
 

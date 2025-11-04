@@ -20,6 +20,7 @@ functionality in a Windows so results may vary.
     * [Run](#run)
   * [Usage](#usage)
   * [Testing & Development](#testing--development)
+    * [GitHub Workflows](#github-workflows)
     * [Pre-Commit Hooks](#pre-commit-hooks)
     * [Commits](#commits)
     * [Functional Tests](#functional-tests)
@@ -29,6 +30,7 @@ functionality in a Windows so results may vary.
       * [authenticated_curl.sh](#authenticated_curlsh)
       * [build_local_env.sh](#build_local_envsh)
       * [reset_db.sh](#reset_dbsh)
+    * [Swagger Documentation](#swagger-documentation)
 <!-- TOC -->
 
 ## Pre-requisites
@@ -114,6 +116,10 @@ use out of this codebase, you should fork it and make it your own.
 
 ## Testing & Development
 
+### GitHub Workflows
+Workflow jobs can be added to `.github/workflows`. The following are currently configured:
+1. `linter_workflow.yaml`: Runs ktlint and detekt on all Kotlin files
+
 ### Pre-Commit Hooks
 Pre-Commit hooks are executed using the [pre-commit framework](https://pre-commit.com/) and configuration can be managed in 
 `./.pre-commit-config.yaml` file. Any relevant scripts can be found in `./scripts/ci/`
@@ -135,7 +141,7 @@ Verify the installation of the above using:
 ```shell
 pre-commit --version
 ktlint --version
-detekt --version
+detekt-cli --version
 ```
 
 In addition to linting kotlin files, commit messages must follow the [conventional commits](https://www.conventionalcommits.org/en/v1.0.0/) specification.

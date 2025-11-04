@@ -27,7 +27,9 @@ jobs:
 
       - name: Install detekt
         run: |
-          sdk install detekt
+          curl -sSLO https://github.com/detekt/detekt/releases/download/v1.23.8/detekt-cli-1.23.8.zip && \
+          unzip detekt-cli-1.23.8.zip && \
+          ./detekt-cli-1.23.8/bin/detekt-cli --help
 
       - name: Run detekt script
         run: ./scripts/ci/detekt.sh

@@ -1,0 +1,25 @@
+name: linter_workflow.yml
+on:
+  pull_request:
+    types:
+      - opened
+    branches:
+      - main
+
+jobs:
+  ktlint:
+    runs-on: ubuntu-22.04
+    defaults:
+      run:
+        working-directory: ../scripts/ci
+    steps:
+      - name: Run ktlint script
+        run: ./ktlint.sh
+  detekt:
+    runs-on: ubuntu-22.04
+    defaults:
+      run:
+        working-directory: ../scripts/ci
+    steps:
+      - name: Run detekt script
+        run: ./detekt.sh

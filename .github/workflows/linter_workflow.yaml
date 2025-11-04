@@ -1,4 +1,4 @@
-name: linter_workflow.yml
+name: linter_workflow.yaml
 on:
   pull_request:
     branches:

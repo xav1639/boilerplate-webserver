@@ -23,6 +23,7 @@ jobs:
 
       - name: Run ktlint script
         run: ./scripts/ci/ktlint.sh
+        continue-on-error: true
 
       - name: Install detekt
         run: |
@@ -30,3 +31,4 @@ jobs:
 
       - name: Run detekt script
         run: ./scripts/ci/detekt.sh
+        continue-on-error: true

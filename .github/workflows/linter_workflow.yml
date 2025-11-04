@@ -15,8 +15,18 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v5
 
+      - name: Install ktlint
+        run: |
+          curl -sSLO https://github.com/pinterest/ktlint/releases/download/1.7.1/ktlint && \
+          chmod a+x ktlint && \
+          sudo mv ktlint /usr/local/bin/
+
       - name: Run ktlint script
         run: ./scripts/ci/ktlint.sh
+
+      - name: Install detekt
+        run: |
+          sdk install detekt
 
       - name: Run detekt script
         run: ./scripts/ci/detekt.sh

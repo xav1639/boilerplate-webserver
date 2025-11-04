@@ -34,7 +34,8 @@ jobs:
         run: |
           curl -sSLO https://github.com/detekt/detekt/releases/download/v1.23.8/detekt-cli-1.23.8.zip && \
           unzip detekt-cli-1.23.8.zip && \
-          sudo install detekt-cli-*/bin/detekt-cli /usr/local/bin/
+          sudo install detekt-cli-*/bin/detekt-cli /usr/local/bin/ && \
+          sudo cp -r detekt-cli-*/lib /usr/local/
 
       - name: Run detekt script
         run: ./scripts/ci/detekt.sh

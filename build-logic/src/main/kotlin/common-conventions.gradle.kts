@@ -7,7 +7,7 @@ plugins {
 }
 
 group = "site.boilerplate"
-version = "0.5.0-SNAPSHOT"
+version = "1.0.0"
 
 java {
     toolchain {

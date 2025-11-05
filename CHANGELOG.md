@@ -1,0 +1,20 @@
+# 1.0.0 (2025-11-05)
+
+
+### Build System
+
+* **versioning:** [BWA-18] Includes a workflow for generating github releases/versioning ([#8](https://github.com/xav1639/boilerplate-webserver/issues/8)) ([ea20cf0](https://github.com/xav1639/boilerplate-webserver/commit/ea20cf0abdca865f845042c6ace9565becad2532))
+
+
+### Features
+
+* **auth:** [BWA-3] Keycloak, Dev Scripts, Local Data, Functional Tests ([#4](https://github.com/xav1639/boilerplate-webserver/issues/4)) ([f6fb8db](https://github.com/xav1639/boilerplate-webserver/commit/f6fb8db8cf345c7c96a75f64c6a7997e1e207254))
+* **build:** [BWA-2] Gradle/Dependency configruation, health check endpoint, and README.md ([3d13455](https://github.com/xav1639/boilerplate-webserver/commit/3d13455cda2fb23a53f7f3964fbde7fb994c29b1))
+* **build:** [BWA-4] Local dev build script, JPA integration, Liquibase migrations, Banner ([#2](https://github.com/xav1639/boilerplate-webserver/issues/2)) ([45c124b](https://github.com/xav1639/boilerplate-webserver/commit/45c124bf9ac686e518a3b828804de89803597a4d))
+* **logging:** [BWA-7] Added logging extension function ([#3](https://github.com/xav1639/boilerplate-webserver/issues/3)) ([8bbb416](https://github.com/xav1639/boilerplate-webserver/commit/8bbb41654b7932526d3ce4f6e83f32015a2b5dea))
+* **pre-commit:** [BWA-36] pre-commit hooks for ktlint, detekt, and conventional commits ([#5](https://github.com/xav1639/boilerplate-webserver/issues/5)) ([d01370f](https://github.com/xav1639/boilerplate-webserver/commit/d01370f429bd5fbc539d40316c2c7933a88fc719))
+
+
+### BREAKING CHANGES
+
+* **versioning:** Commits prior to this change will not generate any releases or changelogs

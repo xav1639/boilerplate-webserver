@@ -21,8 +21,9 @@ functionality in a Windows so results may vary.
   * [Usage](#usage)
   * [Testing & Development](#testing--development)
     * [GitHub Workflows](#github-workflows)
-    * [Pre-Commit Hooks](#pre-commit-hooks)
     * [Commits](#commits)
+      * [Releases](#releases)
+      * [Pre-Commit Hooks](#pre-commit-hooks)
     * [Functional Tests](#functional-tests)
     * [Test Users](#test-users)
     * [Testing endpoints from the CLI](#testing-endpoints-from-the-cli)
@@ -120,8 +121,24 @@ use out of this codebase, you should fork it and make it your own.
 Workflow jobs can be added to `.github/workflows`. The following are currently configured:
 1. `linter_workflow.yaml`: Runs ktlint and detekt on all Kotlin files
 
-### Pre-Commit Hooks
-Pre-Commit hooks are executed using the [pre-commit framework](https://pre-commit.com/) and configuration can be managed in 
+### Commits
+Commit messages must follow the [conventional commits](https://www.conventionalcommits.org/en/v1.0.0) specification
+
+To make this easier to do, you may use `git cz`/`npx cz` and follow prompts. If using a ticketing system, use the ticket 
+number as the issue number.
+
+#### Releases
+Releases are managed via the `semantic-release` library. If you follow conventional commits as specified above, semantic 
+releases will appropriately interpret commit messages and update versions and create releases as necessary.
+
+For example, if I merge a PR into the main branch and the merge commit includes breaking changes, the major version of 
+the project will be incremented. Something like a feature with no breaking changes will only invoke a minor revision 
+change.
+
+For more on semantic releases, refer to their well written [GitHub Documentation](https://github.com/semantic-release/semantic-release)
+
+#### Pre-Commit Hooks
+Pre-Commit hooks are executed using the [pre-commit framework](https://pre-commit.com/) and configuration can be managed in
 `./.pre-commit-config.yaml` file. Any relevant scripts can be found in `./scripts/ci/`
 
 `pre-commit` is a python package that can be installed using the following:
@@ -156,12 +173,6 @@ Once the above packages are installed, generate the appropriate Git hooks by run
 pre-commit install
 pre-commit install --hook-type commit-msg
 ```
-
-### Commits
-Commit messages must follow the [conventional commits](https://www.conventionalcommits.org/en/v1.0.0) specification
-
-To make this easier to do, you may use `npx cz` and follow prompts. If using a ticketing system, use the ticket number
-as the issue number.
 
 ### Functional Tests
 Functional tests start an actual instance of the controller with a live database and data. The functional tests 

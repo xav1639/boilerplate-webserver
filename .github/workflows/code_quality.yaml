@@ -1,4 +1,4 @@
-name: linter.yaml
+name: code_quality.yaml
 on:
   pull_request:
     branches:
@@ -44,3 +44,16 @@ jobs:
           ! -path "*/.*" \
           | tr '\n' ' ' \
           | xargs ./scripts/ci/detekt.sh
+
+  gitleaks:
+    name: gitleaks
+    runs-on: ubuntu-22.04
+    permissions: read-all
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

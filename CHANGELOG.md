@@ -1,3 +1,10 @@
+# [1.1.0](https://github.com/xav1639/boilerplate-webserver/compare/v1.0.0...v1.1.0) (2025-11-06)
+
+
+### Features
+
+* **notifications:** [BWA-42] Sends success/failure messages after a release is created ([#15](https://github.com/xav1639/boilerplate-webserver/issues/15)) ([2139800](https://github.com/xav1639/boilerplate-webserver/commit/2139800911718325e3278057713ddc46ab1c8187))
+
 # 1.0.0 (2025-11-05)
 
 

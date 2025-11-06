@@ -20,6 +20,7 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '21'
+          cache: 'gradle'
 
       - name: Run Unit Tests
         run: ./gradlew test -x functional-tests:test
@@ -35,6 +36,7 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '21'
+          cache: 'gradle'
 
       - name: Run Functional Tests
         run: ./gradlew :functional-tests:test

@@ -1,4 +1,4 @@
-name: linter_workflow.yaml
+name: linter.yaml
 on:
   pull_request:
     branches:
@@ -12,7 +12,7 @@ jobs:
   ktlint:
     runs-on: ubuntu-22.04
     steps:
-      - name: Checkout code
+      - name: Checkout
         uses: actions/checkout@v5
 
       - name: Install ktlint

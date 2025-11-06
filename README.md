@@ -19,6 +19,8 @@ functionality in a Windows so results may vary.
     * [Build](#build)
     * [Run](#run)
   * [Usage](#usage)
+  * [Configuration](#configuration)
+    * [Discord Notifications](#discord-notifications)
   * [Testing & Development](#testing--development)
     * [GitHub Workflows](#github-workflows)
     * [Commits](#commits)
@@ -115,11 +117,30 @@ This server is intended to act as a starting point for other projects. You may i
 endpoints provided in the boilerplate project, however functionality is going to be extremely limited. To get the most 
 use out of this codebase, you should fork it and make it your own.
 
+## Configuration
+In order to customize this application to suit your needs, there is some customization required to transition from a
+`boilerplate-webserver` to `your-very-own-webserver`. Follow the instructions outlined in this section to configure this 
+project in your own environment.
+
+### Discord Notifications
+Discord notifications are configured to be sent after a new release is created. The workflow is defined in 
+`./.github/workflows/release.yaml`, which is configured to run everytime something is merged into the main branch (This
+should only be done by merging a PR into the main branch via a squash commit).
+
+If you'd like to continue using Discord notifications, you must configure the following environment variables as secrets 
+in your new GitHub repository:
+* `DISCORD_BOT_TOKEN`: Access token configured in the bot settings of any application in the discord developer portal
+* `DISCORD_CHANNEL_ID`: Channel ID for the channel that you would like to send notifications in
+
+If you chose not to use Discord notifications, simply remove the relevant steps in the release workflow file.
+
 ## Testing & Development
 
 ### GitHub Workflows
 Workflow jobs can be added to `.github/workflows`. The following are currently configured:
 1. `linter_workflow.yaml`: Runs ktlint and detekt on all Kotlin files
+2. `tests.yaml`: Runs unit and functional tests when a PR is opened
+3. `release.yaml`: Uses semantic releases to increment the project version and publish a release when a PR is merged into `main`. Also sends a Discord notification on success/failure
 
 ### Commits
 Commit messages must follow the [conventional commits](https://www.conventionalcommits.org/en/v1.0.0) specification

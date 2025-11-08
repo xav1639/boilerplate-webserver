@@ -56,13 +56,14 @@ jobs:
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
           DISCORD_CHANNEL_ID: ${{ secrets.DISCORD_CHANNEL_ID }}
         run: |
+          VERSION=$(grep '^version = ' build-logic/src/main/kotlin/common-conventions.gradle.kts | sed 's/version = "\(.*\)"/\1/')
           REPORT_FILE="build/reports/dependency-check-report.json"
           
           if [ -f "$REPORT_FILE" ]; then
-            CRITICAL=$(jq '[.dependencies[].vulnerabilities[]? | select(.severity == "CRITICAL")] | length' "$REPORT_FILE")
-            HIGH=$(jq '[.dependencies[].vulnerabilities[]? | select(.severity == "HIGH")] | length' "$REPORT_FILE")
-            MEDIUM=$(jq '[.dependencies[].vulnerabilities[]? | select(.severity == "MEDIUM")] | length' "$REPORT_FILE")
-            LOW=$(jq '[.dependencies[].vulnerabilities[]? | select(.severity == "LOW")] | length' "$REPORT_FILE")
+            CRITICAL=$(jq '[.dependencies[].vulnerabilities[]? | select(.severity == "critical")] | length' "$REPORT_FILE")
+            HIGH=$(jq '[.dependencies[].vulnerabilities[]? | select(.severity == "high")] | length' "$REPORT_FILE")
+            MEDIUM=$(jq '[.dependencies[].vulnerabilities[]? | select(.severity == "medium" or .severity == "moderate")] | length' "$REPORT_FILE")
+            LOW=$(jq '[.dependencies[].vulnerabilities[]? | select(.severity == "low")] | length' "$REPORT_FILE")
             
             TOTAL=$((CRITICAL + HIGH + MEDIUM + LOW))
             
@@ -91,10 +92,9 @@ jobs:
           PAYLOAD=$(jq -n \
             --arg status "$STATUS" \
             --arg repo "${{ github.repository }}" \
-            --arg branch "${{ github.ref_name }}" \
             --arg actor "${{ github.actor }}" \
             --arg run_url "$RUN_URL" \
-            --argjson total "$TOTAL" \
+            --arg version "$VERSION" \
             --argjson critical "$CRITICAL" \
             --argjson high "$HIGH" \
             --argjson medium "$MEDIUM" \
@@ -106,14 +106,13 @@ jobs:
                 description: $status,
                 color: $color,
                 fields: [
+                  { name: "🔴 Critical", value: ($critical | tostring), inline: false },
+                  { name: "🟠 High", value: ($high | tostring), inline: false },
+                  { name: "🟡 Medium", value: ($medium | tostring), inline: false },
+                  { name: "🟢 Low", value: ($low | tostring), inline: false },
                   { name: "Repository", value: $repo, inline: true },
-                  { name: "Branch", value: $branch, inline: true },
+                  { name: "Version", value: $version, inline: true },
                   { name: "Triggered By", value: $actor, inline: true },
-                  { name: "Total Vulnerabilities", value: ($total | tostring), inline: true },
-                  { name: "🔴 Critical", value: ($critical | tostring), inline: true },
-                  { name: "🟠 High", value: ($high | tostring), inline: true },
-                  { name: "🟡 Medium", value: ($medium | tostring), inline: true },
-                  { name: "🟢 Low", value: ($low | tostring), inline: true },
                   { name: "Links", value: ("[View Workflow Run](" + $run_url + ") | [Download Reports](" + $run_url + "#artifacts)"), inline: false }
                 ],
                 timestamp: (now | todate)

@@ -1,6 +1,4 @@
 plugins {
-    `kotlin-dsl`
-
     id("org.springframework.boot") version "3.5.6" apply false
     kotlin("plugin.jpa") version "2.2.20" apply false
 
@@ -13,10 +11,6 @@ ext {
 }
 
 description = "Boilerplate Webserver"
-
-dependencies {
-    implementation("org.owasp:dependency-check-gradle:12.1.8")
-}
 
 configure<org.owasp.dependencycheck.gradle.extension.DependencyCheckExtension> {
     formats = listOf("HTML", "JSON", "SARIF")

@@ -1,8 +1,12 @@
 name: security.yaml
+#on:
+#  schedule:
+#    - cron: '0 20 * * 0'
+#  workflow_dispatch:
 on:
-  schedule:
-    - cron: '0 20 * * 0'
-  workflow_dispatch:
+  pull_request:
+    branches:
+      - main
 
 jobs:
   owasp-dependency-check:
@@ -35,13 +39,6 @@ jobs:
           NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
         run: ./gradlew dependencyCheckAggregate --info
 
-      - name: Upload SARIF to GitHub Security
-        if: always()
-        uses: github/codeql-action/upload-sarif@v4
-        with:
-          sarif_file: build/reports/dependency-check-report.sarif
-          category: owasp-dependency-check
-
       - name: Upload Dependency Check Reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -52,3 +49,78 @@ jobs:
             build/reports/dependency-check-report.json
             build/reports/dependency-check-report.sarif
           retention-days: 30
+
+      - name: Discord Dependency Notification
+        if: always()
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          DISCORD_CHANNEL_ID: ${{ secrets.DISCORD_CHANNEL_ID }}
+        run: |
+          REPORT_FILE="build/reports/dependency-check-report.json"
+          
+          if [ -f "$REPORT_FILE" ]; then
+            CRITICAL=$(jq '[.dependencies[].vulnerabilities[]? | select(.severity == "CRITICAL")] | length' "$REPORT_FILE")
+            HIGH=$(jq '[.dependencies[].vulnerabilities[]? | select(.severity == "HIGH")] | length' "$REPORT_FILE")
+            MEDIUM=$(jq '[.dependencies[].vulnerabilities[]? | select(.severity == "MEDIUM")] | length' "$REPORT_FILE")
+            LOW=$(jq '[.dependencies[].vulnerabilities[]? | select(.severity == "LOW")] | length' "$REPORT_FILE")
+            
+            TOTAL=$((CRITICAL + HIGH + MEDIUM + LOW))
+            
+            if [ "$CRITICAL" -gt 0 ] || [ "$HIGH" -gt 0 ]; then
+              STATUS=":exclamation: Vulnerabilities Found"
+              COLOR=15548997
+            elif [ "$TOTAL" -gt 0 ]; then
+              STATUS=":warning: Minor Issues Found"
+              COLOR=16776960
+            else
+              STATUS=":white_check_mark: No Vulnerabilities"
+              COLOR=5763719
+            fi
+          else
+            STATUS=":x: Scan Failed"
+            COLOR=15548997
+            TOTAL=0
+            CRITICAL=0
+            HIGH=0
+            MEDIUM=0
+            LOW=0
+          fi
+          
+          RUN_URL="https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          
+          PAYLOAD=$(jq -n \
+            --arg status "$STATUS" \
+            --arg repo "${{ github.repository }}" \
+            --arg branch "${{ github.ref_name }}" \
+            --arg actor "${{ github.actor }}" \
+            --arg run_url "$RUN_URL" \
+            --argjson total "$TOTAL" \
+            --argjson critical "$CRITICAL" \
+            --argjson high "$HIGH" \
+            --argjson medium "$MEDIUM" \
+            --argjson low "$LOW" \
+            --argjson color "$COLOR" \
+            '{
+              embeds: [{
+                title: "🔒 OWASP Dependency Check",
+                description: $status,
+                color: $color,
+                fields: [
+                  { name: "Repository", value: $repo, inline: true },
+                  { name: "Branch", value: $branch, inline: true },
+                  { name: "Triggered By", value: $actor, inline: true },
+                  { name: "Total Vulnerabilities", value: ($total | tostring), inline: true },
+                  { name: "🔴 Critical", value: ($critical | tostring), inline: true },
+                  { name: "🟠 High", value: ($high | tostring), inline: true },
+                  { name: "🟡 Medium", value: ($medium | tostring), inline: true },
+                  { name: "🟢 Low", value: ($low | tostring), inline: true },
+                  { name: "Links", value: ("[View Workflow Run](" + $run_url + ") | [Download Reports](" + $run_url + "#artifacts)"), inline: false }
+                ],
+                timestamp: (now | todate)
+              }]
+            }')
+          
+          curl -X POST "https://discord.com/api/v10/channels/$DISCORD_CHANNEL_ID/messages" \
+            -H "Authorization: Bot $DISCORD_BOT_TOKEN" \
+            -H "Content-Type: application/json" \
+            -d "$PAYLOAD"

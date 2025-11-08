@@ -1,3 +1,10 @@
+## [1.2.3](https://github.com/xav1639/boilerplate-webserver/compare/v1.2.2...v1.2.3) (2025-11-08)
+
+
+### Bug Fixes
+
+* **workflow:** [BWA-22] Adds SARIF file to GitHub after OWASP check finishes ([#22](https://github.com/xav1639/boilerplate-webserver/issues/22)) ([01bcc1c](https://github.com/xav1639/boilerplate-webserver/commit/01bcc1ce2f02d3e36a3abe7ca71a824848c7b6a0))
+
 ## [1.2.2](https://github.com/xav1639/boilerplate-webserver/compare/v1.2.1...v1.2.2) (2025-11-08)
 
 

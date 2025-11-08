@@ -30,6 +30,8 @@ jobs:
             ${{ runner.os }}-dependency-check-
 
       - name: Run OWASP Dependency Check
+        env:
+          NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
         run: ./gradlew dependencyCheckAggregate --info
 
       - name: Upload Dependency Check Report

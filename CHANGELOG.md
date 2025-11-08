@@ -1,3 +1,10 @@
+# [1.2.0](https://github.com/xav1639/boilerplate-webserver/compare/v1.1.0...v1.2.0) (2025-11-08)
+
+
+### Features
+
+* **workflow:** [BWA-22] Adds OWASP dependency vulnerability scanning workflow ([#19](https://github.com/xav1639/boilerplate-webserver/issues/19)) ([38dfa4c](https://github.com/xav1639/boilerplate-webserver/commit/38dfa4cc385ee9507be88e76253d6008ee56b946))
+
 # [1.1.0](https://github.com/xav1639/boilerplate-webserver/compare/v1.0.0...v1.1.0) (2025-11-06)
 
 

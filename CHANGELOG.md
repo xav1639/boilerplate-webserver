@@ -1,3 +1,10 @@
+## [1.2.1](https://github.com/xav1639/boilerplate-webserver/compare/v1.2.0...v1.2.1) (2025-11-08)
+
+
+### Bug Fixes
+
+* **workflow:** [BWA-22] Add NVD API Key to dependency check step ([#20](https://github.com/xav1639/boilerplate-webserver/issues/20)) ([d5cae87](https://github.com/xav1639/boilerplate-webserver/commit/d5cae877799aba28076900ead03a39d75dbc869a))
+
 # [1.2.0](https://github.com/xav1639/boilerplate-webserver/compare/v1.1.0...v1.2.0) (2025-11-08)
 
 

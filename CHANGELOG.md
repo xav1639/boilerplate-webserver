@@ -1,3 +1,10 @@
+## [1.2.4](https://github.com/xav1639/boilerplate-webserver/compare/v1.2.3...v1.2.4) (2025-11-08)
+
+
+### Bug Fixes
+
+* **workflow:** [BWA-22] Adds read permissions so SARIF upload has access ([#23](https://github.com/xav1639/boilerplate-webserver/issues/23)) ([524d88f](https://github.com/xav1639/boilerplate-webserver/commit/524d88faa6b8c4c008f61d50767700ba719059b0))
+
 ## [1.2.3](https://github.com/xav1639/boilerplate-webserver/compare/v1.2.2...v1.2.3) (2025-11-08)
 
 

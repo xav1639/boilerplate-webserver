@@ -1,3 +1,10 @@
+## [1.2.2](https://github.com/xav1639/boilerplate-webserver/compare/v1.2.1...v1.2.2) (2025-11-08)
+
+
+### Bug Fixes
+
+* **workflow:** [BWA-22] Increase heap size during gradle tasks ([#21](https://github.com/xav1639/boilerplate-webserver/issues/21)) ([9711093](https://github.com/xav1639/boilerplate-webserver/commit/9711093db9ea1a494b42e21d9a491edd0a3baa5a))
+
 ## [1.2.1](https://github.com/xav1639/boilerplate-webserver/compare/v1.2.0...v1.2.1) (2025-11-08)
 
 

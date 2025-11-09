@@ -123,9 +123,9 @@ In order to customize this application to suit your needs, there is some customi
 project in your own environment.
 
 ### Discord Notifications
-Discord notifications are configured to be sent after a new release is created. The workflow is defined in 
-`./.github/workflows/release.yaml`, which is configured to run everytime something is merged into the main branch (This
-should only be done by merging a PR into the main branch via a squash commit).
+Discord notifications are configured to be sent during the following events:
+* A new release is created (`.github/workflows/release.yaml`)
+* OWASP Dependency check weekly run (`.github/workflows/security.yaml`)
 
 If you'd like to continue using Discord notifications, you must configure the following environment variables as secrets 
 in your new GitHub repository:
@@ -141,6 +141,7 @@ Workflow jobs can be added to `.github/workflows`. The following are currently c
 1. `linter_workflow.yaml`: Runs ktlint and detekt on all Kotlin files
 2. `tests.yaml`: Runs unit and functional tests when a PR is opened
 3. `release.yaml`: Uses semantic releases to increment the project version and publish a release when a PR is merged into `main`. Also sends a Discord notification on success/failure
+4. `security.yaml`: Runs an OWASP vulnerability check on the repositories dependencies
 
 ### Commits
 Commit messages must follow the [conventional commits](https://www.conventionalcommits.org/en/v1.0.0) specification

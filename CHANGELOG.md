@@ -1,3 +1,10 @@
+# [1.3.0](https://github.com/xav1639/boilerplate-webserver/compare/v1.2.4...v1.3.0) (2025-11-09)
+
+
+### Features
+
+* **workflow:** [BWA-22] Adds notification for OWASP results and improves format of release message ([#25](https://github.com/xav1639/boilerplate-webserver/issues/25)) ([384e700](https://github.com/xav1639/boilerplate-webserver/commit/384e7000608744983b73a8e43cd39395f9587e1f))
+
 ## [1.2.4](https://github.com/xav1639/boilerplate-webserver/compare/v1.2.3...v1.2.4) (2025-11-08)
 
 

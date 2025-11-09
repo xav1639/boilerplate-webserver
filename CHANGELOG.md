@@ -1,3 +1,10 @@
+# [1.4.0](https://github.com/xav1639/boilerplate-webserver/compare/v1.3.0...v1.4.0) (2025-11-09)
+
+
+### Features
+
+* **test:** [BWA-38] Run regression tests on weekly schedule and send results notification ([#26](https://github.com/xav1639/boilerplate-webserver/issues/26)) ([7dfd5e5](https://github.com/xav1639/boilerplate-webserver/commit/7dfd5e51f129625a36d56ad11f5dc00b6b0ce7a1))
+
 # [1.3.0](https://github.com/xav1639/boilerplate-webserver/compare/v1.2.4...v1.3.0) (2025-11-09)
 
 

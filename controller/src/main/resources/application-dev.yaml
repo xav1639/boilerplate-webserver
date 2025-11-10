@@ -38,8 +38,6 @@ logging:
   level:
     site:
       boilerplate: debug
-      com.giffing.bucket4j.spring.boot.starter: DEBUG
-      org.springframework.cache: DEBUG
 
 spring:
   cache:

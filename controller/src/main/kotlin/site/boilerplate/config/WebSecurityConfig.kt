@@ -96,14 +96,16 @@ class WebSecurityConfig {
                 it.contentTypeOptions { } // auto sets X-Content-Type-Options: nosniff
                 it.frameOptions { frameOptions -> frameOptions.deny() }
                 it.xssProtection { xss -> xss.disable() }
-                it.contentSecurityPolicy { csp ->
-                    csp.policyDirectives("default-src 'self'; frame-ancestors 'none'")
-                }
                 it.permissionsPolicyHeader { permissionsPolicy ->
                     permissionsPolicy.policy("geolocation=(), microphone=(), camera=()")
                 }
                 it.referrerPolicy { referrer ->
                     referrer.policy(ReferrerPolicyHeaderWriter.ReferrerPolicy.STRICT_ORIGIN_WHEN_CROSS_ORIGIN)
+                }
+                it.contentSecurityPolicy { csp ->
+                    csp.policyDirectives(
+                        "default-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+                    )
                 }
                 it.httpStrictTransportSecurity { hsts ->
                     if (isDev) {

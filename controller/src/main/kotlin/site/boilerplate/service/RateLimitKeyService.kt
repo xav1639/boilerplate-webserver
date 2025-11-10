@@ -18,7 +18,7 @@ class RateLimitKeyService(
         val authHeader =
             request
                 .getHeader(HttpHeaders.AUTHORIZATION)
-                ?.takeIf { !it.startsWith(bearerPrefix) }
+                ?.takeIf { it.startsWith(bearerPrefix) }
                 ?: return null
 
         return try {

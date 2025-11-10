@@ -9,7 +9,7 @@ import org.springframework.test.annotation.DirtiesContext
 import site.boilerplate.controller.Routes
 import site.boilerplate.feature.FunctionalTest
 
-@DirtiesContext
+@DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_EACH_TEST_METHOD)
 class RateLimitingTest : FunctionalTest() {
     @Test
     fun `Anonymous users receive an error after too many requests`() {

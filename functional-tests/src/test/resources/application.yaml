@@ -4,3 +4,7 @@ health-check:
 spring:
   liquibase:
     change-log: classpath:/db/changelog/db.changelog-sql.yaml
+  config:
+    import:
+      - classpath:/application.yaml
+      - classpath:/application-dev.yaml

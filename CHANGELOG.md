@@ -1,3 +1,10 @@
+# [1.5.0](https://github.com/xav1639/boilerplate-webserver/compare/v1.4.0...v1.5.0) (2025-11-10)
+
+
+### Features
+
+* **security:** [BWA-26] Strict HTTP Headers and Rate Limiting ([#27](https://github.com/xav1639/boilerplate-webserver/issues/27)) ([b877a7a](https://github.com/xav1639/boilerplate-webserver/commit/b877a7a4745af0b6b56cb42469be0378b8b1870a))
+
 # [1.4.0](https://github.com/xav1639/boilerplate-webserver/compare/v1.3.0...v1.4.0) (2025-11-09)
 
 

@@ -1,7 +1,45 @@
+bucket4j:
+  enabled: true
+  filters:
+    - cache-name: rate-limit-buckets
+      url: ^.*
+      strategy: first
+      http-status-code: TOO_MANY_REQUESTS
+      http-response-body: '{"error": "Rate limit exceeded."}'
+      rate-limits:
+        - execute-condition: "@rateLimitKeyService.getUserId(#this) == null"
+          cache-key: "'anonymous-' + getRemoteAddr()"
+          num-tokens: 1
+          bandwidths:
+            - capacity: 20
+              time: 1
+              unit: minutes
+              refill-speed: interval
+
+    # Authenticated users get their own bucket and higher limit
+    - cache-name: rate-limit-buckets
+      url: ^.*
+      http-status-code: TOO_MANY_REQUESTS
+      http-response-body: '{"error": "Rate limit exceeded."}'
+      rate-limits:
+        - execute-condition: "@rateLimitKeyService.getUserId(#this) != null"
+          cache-key: "'user-' + @rateLimitKeyService.getUserId(#this)"
+          num-tokens: 1
+          bandwidths:
+            - capacity: 100
+              time: 1
+              unit: minutes
+              refill-speed: interval
+
 health-check:
   message: Hello, World!
 
 spring:
+  cache:
+    cache-names:
+      - rate-limit-buckets
+    caffeine:
+      spec: maximumSize=100000,expireAfterAccess=3600s
   liquibase:
     change-log: classpath:/db/changelog/db.changelog-sql.yaml
   datasource:

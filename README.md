@@ -21,6 +21,7 @@ functionality in a Windows so results may vary.
   * [Usage](#usage)
   * [Configuration](#configuration)
     * [Discord Notifications](#discord-notifications)
+    * [CORS configuration](#cors-configuration)
   * [Testing & Development](#testing--development)
     * [GitHub Workflows](#github-workflows)
     * [Commits](#commits)
@@ -133,6 +134,14 @@ in your new GitHub repository:
 * `DISCORD_CHANNEL_ID`: Channel ID for the channel that you would like to send notifications in
 
 If you chose not to use Discord notifications, simply remove the relevant steps in the release workflow file.
+
+### CORS configuration
+HTTP headers are configured in `WebSecurityConfig.kt`. Out of the box, you'll have some problems without adding your 
+domain to the allowed-origins property. This can be applied by setting the following property in `application.yaml`:
+```
+cors:
+  allowed-origins: https://yourdomainname.com
+```
 
 ## Testing & Development
 

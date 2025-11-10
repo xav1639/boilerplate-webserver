@@ -35,7 +35,7 @@ class WebSecurityConfig {
         val isDev = environment.activeProfiles.contains("dev")
 
         return http
-            .configureCors(isDev)
+            .configureCors()
             .configureHeaders(isDev)
             .configureRoutes(isDev)
             .csrf { it.disable() } // todo - BWA-46 will implement httpOnly cookies + CSRF protection
@@ -55,7 +55,7 @@ class WebSecurityConfig {
                     )
             }.build()
 
-    private fun HttpSecurity.configureCors(isDev: Boolean): HttpSecurity =
+    private fun HttpSecurity.configureCors(): HttpSecurity =
         this
             .cors {
                 it.configurationSource {
@@ -111,7 +111,7 @@ class WebSecurityConfig {
                     if (isDev) {
                         hsts.disable()
                     } else {
-                        hsts.maxAgeInSeconds(300) // TODO - change to a year after deploying
+                        hsts.maxAgeInSeconds(MAX_AGE_SECONDS) // TODO - change to a year after deploying
                         hsts.includeSubDomains(true)
                         hsts.preload(true)
                     }
@@ -142,6 +142,7 @@ class WebSecurityConfig {
 
     companion object {
         private const val ONE_HOUR = 3600L
+        private const val MAX_AGE_SECONDS = 300L
 
         private const val AT_JWT = "at+jwt"
 

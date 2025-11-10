@@ -1,6 +1,7 @@
 package site.boilerplate.service
 
 import jakarta.servlet.http.HttpServletRequest
+import org.springframework.http.HttpHeaders
 import org.springframework.security.oauth2.jwt.JwtDecoder
 import org.springframework.stereotype.Service
 
@@ -12,16 +13,20 @@ class RateLimitKeyService(
     private val jwtDecoder: JwtDecoder
 ) {
     fun getUserId(request: HttpServletRequest): String? {
-        val authHeader = request.getHeader("Authorization") ?: return null
+        val bearerPrefix = "Bearer "
 
-        if (!authHeader.startsWith("Bearer ")) return null
+        val authHeader =
+            request
+                .getHeader(HttpHeaders.AUTHORIZATION)
+                ?.takeIf { !it.startsWith(bearerPrefix) }
+                ?: return null
 
         return try {
-            val token = authHeader.substring(7)
+            val token = authHeader.substring(bearerPrefix.length)
             val jwt = jwtDecoder.decode(token)
 
             jwt.subject
-        } catch (e: Exception) {
+        } catch (_: Exception) {
             null
         }
     }

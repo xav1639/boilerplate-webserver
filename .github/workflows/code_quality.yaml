@@ -39,11 +39,7 @@ jobs:
 
       - name: Run detekt script
         run: |
-          find . -type f \( -name "*.kt" -o -name "*.kts" \) \
-          ! -path "*/build/*" \
-          ! -path "*/.*" \
-          | tr '\n' ' ' \
-          | xargs ./scripts/ci/detekt.sh
+          ./scripts/ci/detekt.sh
 
   gitleaks:
     name: gitleaks

@@ -1,0 +1,8 @@
+---
+- name: Hello, World!
+  hosts: local_dev
+  tasks:
+    - name: Run echo
+      ansible.builtin.shell: echo "Hello, World!"
+      register: hello_world_result
+    - debug: var=hello_world_result.stdout_lines

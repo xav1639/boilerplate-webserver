@@ -174,7 +174,7 @@ Pre-Commit hooks are executed using the [pre-commit framework](https://pre-commi
 
 `pre-commit` is a python package that can be installed using the following:
 ```shell
-pip install pre-commit
+pipx install pre-commit
 ```
 
 You must have `ktlint` and `detekt` installed. On Linux, run the following to install:

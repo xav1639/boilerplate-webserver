@@ -40,3 +40,5 @@ jobs:
 
       - name: Run Functional Tests
         run: ./gradlew :functional-tests:test
+
+

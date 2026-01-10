@@ -147,10 +147,11 @@ cors:
 
 ### GitHub Workflows
 Workflow jobs can be added to `.github/workflows`. The following are currently configured:
-1. `linter_workflow.yaml`: Runs ktlint and detekt on all Kotlin files
-2. `tests.yaml`: Runs unit and functional tests when a PR is opened
+1. `code_quality.yaml`: Runs ktlint, detekt, and gitleaks on all Kotlin files
+2. `regression.yaml`: Runs all tests on a weekly schedule. Currently configured to run some time on Sunday depending on where you live
 3. `release.yaml`: Uses semantic releases to increment the project version and publish a release when a PR is merged into `main`. Also sends a Discord notification on success/failure
-4. `security.yaml`: Runs an OWASP vulnerability check on the repositories dependencies
+4. `tests.yaml`: Runs unit and functional tests when a PR is opened
+5. `security.yaml`: Runs an OWASP vulnerability check on the repositories dependencies
 
 ### Commits
 Commit messages must follow the [conventional commits](https://www.conventionalcommits.org/en/v1.0.0) specification

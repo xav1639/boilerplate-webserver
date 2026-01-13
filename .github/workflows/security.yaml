@@ -1,14 +1,9 @@
 name: security.yaml
 
 on:
-  pull_request:
-    branches:
-      - main
-
-#on:
-#  schedule:
-#    - cron: '0 20 * * 0'
-#  workflow_dispatch:
+  schedule:
+    - cron: '0 20 * * 0'
+  workflow_dispatch:
 
 jobs:
   owasp-dependency-check:
@@ -20,6 +15,18 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v6
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
 
       - name: Setup Java
         uses: actions/setup-java@v5

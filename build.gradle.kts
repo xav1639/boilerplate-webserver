@@ -1,5 +1,5 @@
 plugins {
-    id("org.springframework.boot") version "3.5.6" apply false
+    id("org.springframework.boot") version "3.5.9" apply false
     kotlin("plugin.jpa") version "2.2.20" apply false
 
     id("org.owasp.dependencycheck") version "12.1.8"

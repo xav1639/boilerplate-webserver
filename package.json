@@ -2,6 +2,7 @@
   "name": "boilerplate-webserver",
   "version": "0.4.0",
   "private": true,
+  "packageManager": "pnpm@10.27.0",
   "devDependencies": {
     "@commitlint/cli": "^20.3.1",
     "@commitlint/config-conventional": "^20.3.1",
@@ -15,6 +16,11 @@
   "config": {
     "commitizen": {
       "path": "cz-conventional-changelog"
+    }
+  },
+  "pnpm": {
+    "overrides": {
+      "tmp": "^0.2.5"
     }
   }
 }

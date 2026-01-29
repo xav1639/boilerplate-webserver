@@ -113,6 +113,9 @@ Run the following to execute the resulting JAR:
 java -jar $BWA_PATH/controller/build/libs/controller-<version number>.jar
 ```
 
+### KeyCloak
+If you need to change the default settings or want to customize your environment, the KeyCloak UI can be accessed at: http://localhost:7080
+
 ## Usage
 This server is intended to act as a starting point for other projects. You may interact with the limited number of
 endpoints provided in the boilerplate project, however functionality is going to be extremely limited. To get the most 

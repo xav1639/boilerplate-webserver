@@ -1,14 +1,13 @@
 package site.boilerplate.config
 
-import com.fasterxml.jackson.databind.util.Converter
 import com.nimbusds.jose.JOSEObjectType
 import com.nimbusds.jose.proc.DefaultJOSEObjectTypeVerifier
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.beans.factory.annotation.Value
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
+import org.springframework.context.annotation.Profile
 import org.springframework.core.env.Environment
-import org.springframework.core.env.getRequiredProperty
 import org.springframework.http.HttpHeaders
 import org.springframework.http.HttpMethod
 import org.springframework.security.config.annotation.web.builders.HttpSecurity
@@ -45,6 +44,7 @@ class WebSecurityConfig {
     }
 
     @Bean
+    @Profile("!cds-training")
     fun jwtDecoder(): JwtDecoder =
         NimbusJwtDecoder
             .withIssuerLocation(issuerUri)

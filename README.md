@@ -197,7 +197,7 @@ In addition to linting kotlin files, commit messages must follow the [convention
 
 We'll need to install some node packages to get the commit linter functional:
 ```shell
-npm install
+pnpm install
 ```
 
 Once the above packages are installed, generate the appropriate Git hooks by running the following:

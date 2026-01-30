@@ -1,3 +1,17 @@
+# [1.6.0](https://github.com/xav1639/boilerplate-webserver/compare/v1.5.0...v1.6.0) (2026-01-13)
+
+
+### Bug Fixes
+
+* **spring:** [BWA-55] Upgrade to Spring Boot 3.5.9 ([303e2a0](https://github.com/xav1639/boilerplate-webserver/commit/303e2a039a5c034263394ac2050b710a35c3ec9f))
+* **vulnerability:** [BWA-55] Upgrade tomcat and tmp ([4fc5baf](https://github.com/xav1639/boilerplate-webserver/commit/4fc5baf7fdd0b212c4e959a3c4ab61a2389202ce))
+* **workflow:** [BWA-55] Upgrades GitHub Actions hook version in workflow files ([b900547](https://github.com/xav1639/boilerplate-webserver/commit/b9005479013cd482912523f97fa2286598281d57))
+
+
+### Features
+
+* **pnpm:** [BWA-55] Use pnpm instead of npm ([3cb8965](https://github.com/xav1639/boilerplate-webserver/commit/3cb8965c77f8cecec7c2012b41743900f6f6f0bf))
+
 # [1.5.0](https://github.com/xav1639/boilerplate-webserver/compare/v1.4.0...v1.5.0) (2025-11-10)
 
 

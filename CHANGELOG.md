@@ -1,3 +1,10 @@
+# [1.7.0](https://github.com/xav1639/boilerplate-webserver/compare/v1.6.0...v1.7.0) (2026-01-30)
+
+
+### Features
+
+* **deploy:** [BWA-50] Push docker container to registry after release is created ([ee0ca5e](https://github.com/xav1639/boilerplate-webserver/commit/ee0ca5e1929878cdfa2ddf10654733b1ade9192f))
+
 # [1.6.0](https://github.com/xav1639/boilerplate-webserver/compare/v1.5.0...v1.6.0) (2026-01-13)
 
 

@@ -1,12 +1,15 @@
 <h1 align="center">Boilerplate Webserver</h1>
 <p align="center">
-  <img src="https://media1.tenor.com/m/SgZjVlpBogAAAAAd/xd.gif"  alt="skeleton dancing"/>
+  <img src="https://media.tenor.com/nEF800vPQh8AAAAi/naruto-run-peepo.gif"  alt="skeleton dancing"/>
 </p>
+<h4 align="center">
+Spring Boot - Kotlin - Gradle: Quick Start
+</h4>
 <hr />
 
 **NOTE:** This application was written in a Unix environment. It is the nature of Gradle that we should be able to 
 execute code similarly regardless of environment using the wrapper Gradle scripts, however I have never tested 
-functionality in a Windows so results may vary.
+functionality in a Windows environment so results may vary.
 
 ## Table of Contents
 <!-- TOC -->
@@ -15,13 +18,15 @@ functionality in a Windows so results may vary.
     * [Technology Used](#technology-used)
     * [Environment](#environment)
     * [Schema Migrations](#schema-migrations)
+  * [Usage](#usage)
+  * [Configuration](#configuration)
+    * [Container Registry](#container-registry)
+    * [Discord Notifications](#discord-notifications)
+    * [CORS configuration](#cors-configuration)
   * [Building and Running](#building-and-running)
     * [Build](#build)
     * [Run](#run)
-  * [Usage](#usage)
-  * [Configuration](#configuration)
-    * [Discord Notifications](#discord-notifications)
-    * [CORS configuration](#cors-configuration)
+    * [KeyCloak](#keycloak)
   * [Testing & Development](#testing--development)
     * [GitHub Workflows](#github-workflows)
     * [Commits](#commits)
@@ -99,6 +104,50 @@ databaseChangeLog:
       id: 1759810261-server-properties
 ```
 
+## Usage
+This server is intended to act as a starting point for other projects. You may interact with the limited number of
+endpoints provided in the boilerplate project, however functionality is going to be extremely limited. To get the most
+use out of this codebase, you should fork it and make it your own.
+
+## Configuration
+In order to customize this application to suit your needs, there is some customization required to transition from a
+`boilerplate-webserver` to `your-very-own-webserver`. Follow the instructions outlined in this section to configure this
+project in your own environment.
+
+### Container Registry
+This project uses Docker to build and deploy container images to a Docker Registry when a new release is published. This
+is handled via GitHub Actions (see `release.yaml`). The Boilerplate Webserver was written to deploy to Digital Ocean 
+Container Registry, but swapping to a different container registry should be fairly straight forward. Refer to the 
+[Docker Login GitHub Actions documentation](https://github.com/docker/login-action) for provider specific instructions.
+
+For this to work correctly, you'll need to add the following secrets to your GitHub repository:
+* `CONTAINER_REGISTRY_ACCESS_TOKEN`: This is the API access token needed to access the container registry
+* `CONTAINER_REGISTRY_URL`: The URL for the container registry
+* `CONTAINER_REGISTRY_NAME`: The name of your container registry that you'd like to upload images to
+
+**NOTE:** You may also need to adjust the Docker push action as well. For example, the `tags` property is configured to 
+what Digital Ocean is expecting, but your Container Registry might expect different.
+
+### Discord Notifications
+Discord notifications are configured to be sent during the following events:
+* A new release is created (`.github/workflows/release.yaml`)
+* OWASP Dependency check weekly run (`.github/workflows/security.yaml`)
+
+If you'd like to continue using Discord notifications, you must configure the following environment variables as secrets
+in your new GitHub repository:
+* `DISCORD_BOT_TOKEN`: Access token configured in the bot settings of any application in the discord developer portal
+* `DISCORD_CHANNEL_ID`: Channel ID for the channel that you would like to send notifications in
+
+If you chose not to use Discord notifications, simply remove the relevant steps in the release workflow file.
+
+### CORS configuration
+HTTP headers are configured in `WebSecurityConfig.kt`. Out of the box, you'll have some problems without adding your
+domain to the allowed-origins property. This can be applied by setting the following property in `application.yaml`:
+```
+cors:
+  allowed-origins: https://yourdomainname.com
+```
+
 ## Building and Running
 
 ### Build
@@ -115,36 +164,6 @@ java -jar $BWA_PATH/controller/build/libs/controller-<version number>.jar
 
 ### KeyCloak
 If you need to change the default settings or want to customize your environment, the KeyCloak UI can be accessed at: http://localhost:7080
-
-## Usage
-This server is intended to act as a starting point for other projects. You may interact with the limited number of
-endpoints provided in the boilerplate project, however functionality is going to be extremely limited. To get the most 
-use out of this codebase, you should fork it and make it your own.
-
-## Configuration
-In order to customize this application to suit your needs, there is some customization required to transition from a
-`boilerplate-webserver` to `your-very-own-webserver`. Follow the instructions outlined in this section to configure this 
-project in your own environment.
-
-### Discord Notifications
-Discord notifications are configured to be sent during the following events:
-* A new release is created (`.github/workflows/release.yaml`)
-* OWASP Dependency check weekly run (`.github/workflows/security.yaml`)
-
-If you'd like to continue using Discord notifications, you must configure the following environment variables as secrets 
-in your new GitHub repository:
-* `DISCORD_BOT_TOKEN`: Access token configured in the bot settings of any application in the discord developer portal
-* `DISCORD_CHANNEL_ID`: Channel ID for the channel that you would like to send notifications in
-
-If you chose not to use Discord notifications, simply remove the relevant steps in the release workflow file.
-
-### CORS configuration
-HTTP headers are configured in `WebSecurityConfig.kt`. Out of the box, you'll have some problems without adding your 
-domain to the allowed-origins property. This can be applied by setting the following property in `application.yaml`:
-```
-cors:
-  allowed-origins: https://yourdomainname.com
-```
 
 ## Testing & Development
 

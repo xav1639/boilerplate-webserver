@@ -162,4 +162,4 @@ jobs:
           no-cache: true
           pull: true
           push: true
-          tags: ${{ secrets.CONTAINER_REGISTRY_URL }}/${{ secrets.CONTAINER_REGISTRY_NAME }}/boilerplate-webserver:${{ needs.release.outputs.version-no-prefix }}
+          tags: ${{ secrets.CONTAINER_REGISTRY_URL }}/${{ secrets.CONTAINER_REGISTRY_NAME }}/boilerplate-webserver-test:${{ needs.release.outputs.version-no-prefix }}

@@ -1,3 +1,10 @@
+## [1.7.2](https://github.com/xav1639/boilerplate-webserver/compare/v1.7.1...v1.7.2) (2026-01-30)
+
+
+### Bug Fixes
+
+* **deploy:** [BWA-50] Update name of registry/repository ([f9ed838](https://github.com/xav1639/boilerplate-webserver/commit/f9ed838ae8201c34c1d4a80757adba5579d4634e))
+
 ## [1.7.1](https://github.com/xav1639/boilerplate-webserver/compare/v1.7.0...v1.7.1) (2026-01-30)
 
 

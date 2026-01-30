@@ -12,6 +12,9 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.release.outputs.version }}
+      version-no-prefix: ${{ steps.release.outputs.version-no-prefix }}
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -47,6 +50,7 @@ jobs:
             RELEASE_NOTES=$(curl -s -H "Authorization: token $GITHUB_TOKEN" "https://api.github.com/repos/${{ github.repository }}/releases/tags/$VERSION" | jq -r '.body')
           
             echo "version=$VERSION" >> $GITHUB_OUTPUT
+            echo "version-no-prefix=${VERSION:1}" >> $GITHUB_OUTPUT
             echo "release_notes<<EOF" >> $GITHUB_OUTPUT
             echo "$RELEASE_NOTES" >> $GITHUB_OUTPUT
             echo "EOF" >> $GITHUB_OUTPUT
@@ -116,3 +120,46 @@ jobs:
             -H "Authorization: Bot $DISCORD_BOT_TOKEN" \
             -H "Content-Type: application/json" \
             -d "$PAYLOAD"
+
+  deploy:
+    needs: release
+    if: needs.release.outputs.version != ''
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Setup Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+          cache: 'gradle'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v5
+
+      - name: Build Application
+        run: ./gradlew build -x test
+
+      - name: Login to Digital Ocean
+        uses: docker/login-action@v3
+        with:
+          password: ${{ secrets.CONTAINER_REGISTRY_ACCESS_TOKEN }}
+          registry: ${{ secrets.CONTAINER_REGISTRY_URL }}
+          username: ${{ secrets.CONTAINER_REGISTRY_USERNAME }}
+
+      - name: Build and push
+        uses: docker/build-push-action@v6
+        with:
+          build-args: |
+            SPRING_PROFILES_ACTIVE=test
+            NEW_VERSION=${{ needs.release.outputs.version-no-prefix }}
+          context: .
+          no-cache: true
+          pull: true
+          push: true
+          tags: ${{ secrets.CONTAINER_REGISTRY_URL }}/${{ secrets.CONTAINER_REGISTRY_NAME }}/boilerplate-webserver:${{ needs.release.outputs.version-no-prefix }}

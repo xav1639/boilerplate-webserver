@@ -129,8 +129,8 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
         with:
-          fetch-depth: 0
           persist-credentials: false
+          ref: main
 
       - name: Setup Java
         uses: actions/setup-java@v5

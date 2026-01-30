@@ -1,3 +1,10 @@
+## [1.7.1](https://github.com/xav1639/boilerplate-webserver/compare/v1.7.0...v1.7.1) (2026-01-30)
+
+
+### Bug Fixes
+
+* **deploy:** [BWA-50] Checkout the most recent commit on main ([28de5f9](https://github.com/xav1639/boilerplate-webserver/commit/28de5f94ca9731508923c8050680e73594858908))
+
 # [1.7.0](https://github.com/xav1639/boilerplate-webserver/compare/v1.6.0...v1.7.0) (2026-01-30)
 
 

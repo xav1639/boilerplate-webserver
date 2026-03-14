@@ -1,3 +1,4 @@
+// Can't access libs the same way in this file as you would in other modules (https://docs.gradle.org/current/userguide/version_catalogs.html#:~:text=//%20Unfortunately%20it%20is%20not%20possible%20the%20version%20catalog%20in%20buildSrc%20code%20for%20plugins)
 plugins {
     kotlin("jvm")
     kotlin("plugin.spring")
@@ -19,18 +20,21 @@ repositories {
     mavenCentral()
 }
 
-val mockitoAgent = configurations.create("mockitoAgent")
+val libs: VersionCatalog = extensions.getByType(VersionCatalogsExtension::class.java).named("libs")
+val mockitoAgent: Configuration = configurations.create("mockitoAgent")
 
 dependencies {
     // Kotlin
-    implementation("org.jetbrains.kotlin:kotlin-reflect")
-    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0")
+    implementation(libs.findLibrary("kotlinReflect").get())
+    implementation(libs.findLibrary("kotlinxSerializationJson").get())
 
     // Test
-    testImplementation("org.springframework.boot:spring-boot-starter-test")
-    testImplementation("io.kotest:kotest-assertions-core:6.0.3")
-    testImplementation("org.mockito:mockito-core:5.8.0")
-    mockitoAgent("org.mockito:mockito-core:5.8.0") {
+    testImplementation(libs.findLibrary("springBootStarterTest").get())
+    testImplementation(libs.findLibrary("kotestAssertionsCore").get())
+    testImplementation(libs.findLibrary("mockitoCore").get())
+
+    // todo why?
+    mockitoAgent(libs.findLibrary("mockitoCore").get()) {
         isTransitive = false
     }
 }

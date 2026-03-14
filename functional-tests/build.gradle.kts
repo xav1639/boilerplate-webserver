@@ -1,31 +1,27 @@
 plugins {
     id("common-conventions")
-    id("org.springframework.boot")
 
-    kotlin("plugin.jpa")
+    alias(libs.plugins.springBoot)
+    alias(libs.plugins.kotlinJpa)
 }
 
 dependencies {
     // Local sub-projects
+    implementation(project(":common"))
     implementation(project(":controller"))
     implementation(project(":data-access"))
 
-    // Spring Boot
-    testImplementation("org.springframework.boot:spring-boot-starter-test")
+    // Spring Boot todo - delete this and see if it works i dont think that it's needed see common conventions
+    testImplementation(libs.springBootStarterTest)
 
     // Test
-    testImplementation("io.rest-assured:kotlin-extensions")
-    testImplementation("io.rest-assured:rest-assured")
-    testImplementation("org.testcontainers:postgresql:1.21.3")
-    constraints {
-        testImplementation("org.apache.commons:commons-compress:1.28.0") {
-            because("Vulnerabilities in org.testcontainers:junit-jupiter: CVE-2024-25710 CVE-2024-26308")
-        }
-    }
+    testImplementation(libs.restAssured)
+    testImplementation(libs.restAssuredKotlinExtensions)
 
     // Test Containers
-    testImplementation("com.github.dasniko:testcontainers-keycloak:3.9.0")
-    testImplementation("org.testcontainers:junit-jupiter:1.21.3")
+    testImplementation(libs.testContainersJunit)
+    testImplementation(libs.testContainersKeycloak)
+    testImplementation(libs.testContainersPostgres)
 }
 
 tasks.bootJar {

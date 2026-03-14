@@ -50,8 +50,8 @@ This project is expecting you to be using the following versions:
 | Service Type           | Service Name   | Version   |
 |------------------------|----------------|-----------|
 | Build Tool             | Gradle         | 9.1.0     |
-| Language(s)            | Kotlin/Java    | 2.2.20/21 |
-| Framework              | Spring Boot    | 3.5.6     |
+| Language(s)            | Kotlin/Java    | 2.3.10/21 |
+| Framework              | Spring Boot    | 4.0.3     |
 | Database               | PostgreSQL     | 18.0      |
 | Schema Migration       | Liquibase      | 5.0.1     |
 | OAuth2.0 Server        | Keycloak       | 26.4.0    |

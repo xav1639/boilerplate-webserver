@@ -1,10 +1,11 @@
 plugins {
     id("common-conventions")
-    id("org.springframework.boot")
+
+    alias(libs.plugins.springBoot)
 }
 
 dependencies {
-    implementation("org.slf4j:slf4j-api")
+    implementation(libs.slf4jApi)
 }
 
 tasks.bootJar {

@@ -11,11 +11,14 @@ import org.junit.jupiter.api.Test
 import site.boilerplate.controller.Routes
 import site.boilerplate.entity.Person
 import site.boilerplate.feature.FunctionalTest
+import site.boilerplate.logging.logger
 
 class PersonTest : FunctionalTest() {
     @Test
     fun `I can retrieve all persons with a valid JWT token`() {
         val accessToken = getAccessToken()
+
+        logger.info("access token: $accessToken")
 
         val response =
             Given {
@@ -34,5 +37,9 @@ class PersonTest : FunctionalTest() {
                 .decodeFromString<List<Person>>(response)
 
         personsList.size shouldBe 2
+    }
+
+    companion object {
+        val logger = logger()
     }
 }

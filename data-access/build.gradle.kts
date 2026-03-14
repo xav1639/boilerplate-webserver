@@ -1,19 +1,19 @@
 plugins {
     id("common-conventions")
-    id("org.springframework.boot")
 
-    kotlin("plugin.jpa")
+    alias(libs.plugins.springBoot)
+    alias(libs.plugins.kotlinJpa)
 }
 
 dependencies {
     // Spring Boot
-    api("org.springframework.boot:spring-boot-starter-data-jpa")
+    api(libs.springBootStarterDataJpa)
 
     // PostgreSQL Driver
-    implementation("org.postgresql:postgresql:42.7.8")
+    implementation(libs.postgresqlDriver)
 
     // Liquibase Schema Migration
-    implementation("org.liquibase:liquibase-core:5.0.1")
+    implementation(libs.liquibase)
 }
 
 tasks.bootJar {

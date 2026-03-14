@@ -1,16 +1,11 @@
 plugins {
-    id("org.springframework.boot") version "3.5.9" apply false
-    kotlin("plugin.jpa") version "2.2.20" apply false
+    alias(libs.plugins.springBoot) apply false
+    alias(libs.plugins.kotlinJpa) apply false
 
-    id("org.owasp.dependencycheck") version "12.1.8"
+    alias(libs.plugins.owasp)
 }
 
 ext {
-    // Vulnerabilities in org.liquibase:liquibase-core: CVE-2025-48924
-    set("commons-lang3.version", "3.19.0")
-
-    // Vulnerabilities in org.springframework.boot > log4j-api: CVE-2025-68161
-    set("log4j2.version", "2.25.3")
 }
 
 description = "Boilerplate Webserver"

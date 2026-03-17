@@ -1,8 +1,10 @@
 package site.boilerplate.feature
 
+import io.lettuce.core.RedisClient
 import io.restassured.RestAssured
 import io.restassured.http.ContentType
 import org.junit.jupiter.api.BeforeEach
+import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.boot.test.context.SpringBootTest
 import org.springframework.boot.test.web.server.LocalServerPort
 import org.springframework.test.context.DynamicPropertyRegistry
@@ -15,12 +17,22 @@ import site.boilerplate.Application
 )
 abstract class FunctionalTest {
     @LocalServerPort
-    protected var port: Int = 0
+    private var port: Int = 0
+
+    @Autowired
+    lateinit var redisClient: RedisClient
 
     @BeforeEach
-    fun setUp() {
+    fun setup() {
         RestAssured.port = port
         RestAssured.baseURI = "http://localhost"
+
+        // Reset request cache after a test completes
+        redisClient
+            .connect()
+            .use {
+                it.sync().flushdb()
+            }
     }
 
     fun getAccessToken(): String =
@@ -49,6 +61,16 @@ abstract class FunctionalTest {
             registry.add("spring.security.oauth2.resourceserver.jwt.issuer-uri") {
                 "${TestContainers.keycloakContainer.authServerUrl}/realms/boilerplate-functional-test"
             }
+
+            registry.add("spring.security.oauth2.resourceserver.jwt.client-id") {
+                "boilerplate-functional-test-client"
+            }
+
+            registry.add("spring.security.oauth2.resourceserver.jwt.audience") {
+                "boilerplate-ui-audience"
+            }
+
+            registry.add("spring.datasource.redis.port") { TestContainers.redisContainer.getMappedPort(6379) }
         }
     }
 }

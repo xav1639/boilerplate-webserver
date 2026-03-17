@@ -25,7 +25,7 @@ password="password"
 base_url="http://localhost:7080"
 realm="boilerplate-local"
 client="boilerplate-local-client"
-redirect_uri="http://localhost:3000/"
+redirect_uri="http://localhost:5173/"
 
 code_response=$(curl -si "${base_url}/realms/${realm}/protocol/openid-connect/auth?client_id=${client}&redirect_uri=${redirect_uri}&response_type=code&scope=openid&code_challenge=${code_challenge}&code_challenge_method=S256")
 code_response_cookies=$(echo "$code_response" | grep -i "^set-cookie:" | sed 's/set-cookie: //I' | awk '{print $1}' | tr -d '\r' | paste -sd ';' -)
@@ -53,6 +53,8 @@ access_token_response=$(curl -s -X POST "${base_url}/realms/${realm}/protocol/op
   -d "code_verifier=${code_verifier}" | jq '.')
 
 access_token=$(echo "$access_token_response" | jq -r '.access_token')
+
+echo "$access_token_response"
 
 api_response=$(curl -s -H "Authorization: Bearer $access_token" "$@")
 

@@ -15,6 +15,7 @@ dependencies {
     testImplementation(libs.springBootStarterTest)
 
     // Test
+    testImplementation(libs.bucket4jLettuce)
     testImplementation(libs.restAssured)
     testImplementation(libs.restAssuredKotlinExtensions)
 
@@ -22,6 +23,7 @@ dependencies {
     testImplementation(libs.testContainersJunit)
     testImplementation(libs.testContainersKeycloak)
     testImplementation(libs.testContainersPostgres)
+    testImplementation(libs.testContainersRedis)
 }
 
 tasks.bootJar {

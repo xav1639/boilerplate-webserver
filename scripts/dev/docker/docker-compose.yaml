@@ -27,6 +27,17 @@ services:
       timeout: 5s
       retries: 5
 
+  # Redis
+  redis-primary:
+    container_name: boilerplate-redis
+    image: redis:8.6.1-alpine3.23
+    ports:
+      - "6379:6379"
+    command: redis-server --save 60 1 --loglevel warning --aclfile /etc/redis/acl.conf
+    volumes:
+      - cache:/data
+      - ./redis/acl.conf:/etc/redis/acl.conf
+
   # OAuth2.0 Server
   keycloak:
     container_name: keycloak-local
@@ -49,3 +60,7 @@ services:
       - ./keycloak/boilerplate-local-realm.json:/opt/keycloak/data/import/boilerplate-local-realm.json
     depends_on:
       - db-keycloak
+
+volumes:
+  cache:
+    driver: local # Used by Redis

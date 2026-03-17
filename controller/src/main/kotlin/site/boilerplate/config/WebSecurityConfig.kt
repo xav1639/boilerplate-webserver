@@ -1,20 +1,14 @@
 package site.boilerplate.config
 
-import com.nimbusds.jose.JOSEObjectType
-import com.nimbusds.jose.proc.DefaultJOSEObjectTypeVerifier
 import org.springframework.beans.factory.annotation.Autowired
-import org.springframework.beans.factory.annotation.Value
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
-import org.springframework.context.annotation.Profile
 import org.springframework.core.env.Environment
 import org.springframework.http.HttpHeaders
 import org.springframework.http.HttpMethod
 import org.springframework.security.config.annotation.web.builders.HttpSecurity
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity
 import org.springframework.security.config.http.SessionCreationPolicy
-import org.springframework.security.oauth2.jwt.JwtDecoder
-import org.springframework.security.oauth2.jwt.NimbusJwtDecoder
 import org.springframework.security.web.SecurityFilterChain
 import org.springframework.security.web.header.writers.ReferrerPolicyHeaderWriter
 import org.springframework.web.cors.CorsConfiguration
@@ -25,9 +19,6 @@ import site.boilerplate.controller.Routes
 class WebSecurityConfig {
     @Autowired
     lateinit var environment: Environment
-
-    @Value($$"${spring.security.oauth2.resourceserver.jwt.issuer-uri}")
-    lateinit var issuerUri: String
 
     @Bean
     fun securityFilterChain(http: HttpSecurity): SecurityFilterChain {
@@ -42,18 +33,6 @@ class WebSecurityConfig {
             .sessionManagement { it.sessionCreationPolicy(SessionCreationPolicy.STATELESS) }
             .build()
     }
-
-    @Bean
-    @Profile("!cds-training")
-    fun jwtDecoder(): JwtDecoder =
-        NimbusJwtDecoder
-            .withIssuerLocation(issuerUri)
-            .jwtProcessorCustomizer {
-                it.jwsTypeVerifier =
-                    DefaultJOSEObjectTypeVerifier(
-                        JOSEObjectType(AT_JWT)
-                    )
-            }.build()
 
     private fun HttpSecurity.configureCors(): HttpSecurity =
         this
@@ -143,8 +122,6 @@ class WebSecurityConfig {
     companion object {
         private const val ONE_HOUR = 3600L
         private const val MAX_AGE_SECONDS = 300L
-
-        private const val AT_JWT = "at+jwt"
 
         private const val SWAGGER_UI_PATH = "/swagger-ui/**"
         private const val SWAGGER_UI_HTML_PATH = "/swagger-ui.html"

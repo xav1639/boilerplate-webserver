@@ -31,13 +31,13 @@ class HttpHeaderTest : FunctionalTest() {
     @Test
     fun `CORS headers are present when Origin header is sent`() {
         Given {
-            header(HttpHeaders.ORIGIN, "http://localhost:3000")
+            header(HttpHeaders.ORIGIN, "http://localhost:5173")
         } When {
             get(Routes.HEALTH)
         } Then {
             statusCode(200)
 
-            header(HttpHeaders.ACCESS_CONTROL_ALLOW_ORIGIN, "http://localhost:3000")
+            header(HttpHeaders.ACCESS_CONTROL_ALLOW_ORIGIN, "http://localhost:5173")
             header(HttpHeaders.ACCESS_CONTROL_ALLOW_CREDENTIALS, "true")
         }
     }
@@ -45,7 +45,7 @@ class HttpHeaderTest : FunctionalTest() {
     @Test
     fun `CORS preflight request returns correct headers`() {
         Given {
-            header(HttpHeaders.ORIGIN, "http://localhost:3000")
+            header(HttpHeaders.ORIGIN, "http://localhost:5173")
             header(HttpHeaders.ACCESS_CONTROL_REQUEST_METHOD, "POST")
             header(HttpHeaders.ACCESS_CONTROL_REQUEST_HEADERS, "Authorization, Content-Type")
         } When {
@@ -53,7 +53,7 @@ class HttpHeaderTest : FunctionalTest() {
         } Then {
             statusCode(200)
 
-            header(HttpHeaders.ACCESS_CONTROL_ALLOW_ORIGIN, "http://localhost:3000")
+            header(HttpHeaders.ACCESS_CONTROL_ALLOW_ORIGIN, "http://localhost:5173")
             header(HttpHeaders.ACCESS_CONTROL_ALLOW_CREDENTIALS, "true")
             header(HttpHeaders.ACCESS_CONTROL_ALLOW_METHODS, "DELETE,GET,OPTIONS,PATCH,POST,PUT")
             header(HttpHeaders.ACCESS_CONTROL_ALLOW_HEADERS, "Authorization, Content-Type")

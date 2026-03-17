@@ -1,5 +1,5 @@
 [versions]
-caffeine = "3.2.3"
+bucket4j = "8.17.0"
 kotestAssertionsCore = "6.1.5"
 kotlin = "2.3.10"
 kotlinxSerializationJson = "1.10.0"
@@ -9,21 +9,19 @@ owasp = "12.2.0"
 postgresqlDriver = "42.7.10"
 restAssured = "6.0.0"
 springBoot = "4.0.3"
-springBootBucket4j = "0.14.0"
 springDocOpenApiStarter = "3.0.2"
 springGradleDependencyManagement = "1.1.7"
 testContainers = "1.21.4"
 testContainersKeycloak = "3.9.0"
+testContainersRedis = "2.2.2"
 
 [libraries]
-caffeine = { module = "com.github.ben-manes.caffeine:caffeine", version.ref = "caffeine" }
-kotestAssertionsCore = { module = "io.kotest:kotest-assertions-core", version.ref = "kotestAssertionsCore" }
+bucket4jCore = { module = "com.bucket4j:bucket4j_jdk17-core", version.ref = "bucket4j" }
+bucket4jLettuce = { module = "com.bucket4j:bucket4j_jdk17-lettuce", version.ref = "bucket4j" }
+bucket4jRedis = { module = "com.bucket4j:bucket4j_jdk17-redis-common", version.ref = "bucket4j" }
 kotlinGradlePlugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
 kotlinGradleSerializationPlugin = { module = "org.jetbrains.kotlin.plugin.serialization:org.jetbrains.kotlin.plugin.serialization.gradle.plugin", version.ref = "kotlin" }
 kotlinGradleSpringPlugin = { module = "org.jetbrains.kotlin.plugin.spring:org.jetbrains.kotlin.plugin.spring.gradle.plugin", version.ref = "kotlin" }
-kotlinReflect = { module = "org.jetbrains.kotlin:kotlin-reflect", version.ref = "kotlin" }
-kotlinxSerializationJson = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinxSerializationJson" }
-mockitoCore = { module = "org.mockito:mockito-core", version.ref = "mockitoCore" }
 liquibase = { module = "org.liquibase:liquibase-core", version.ref = "liquibase" }
 postgresqlDriver = { module = "org.postgresql:postgresql", version.ref = "postgresqlDriver" }
 restAssured = { module = "io.rest-assured:rest-assured", version.ref = "restAssured" }
@@ -31,10 +29,11 @@ restAssuredKotlinExtensions = { module = "io.rest-assured:kotlin-extensions", ve
 slf4jApi = { module = "org.slf4j:slf4j-api" }
 springBootStarterCache = { module = "org.springframework.boot:spring-boot-starter-cache", version.ref = "springBoot" }
 springBootStarterDataJpa = { module = "org.springframework.boot:spring-boot-starter-data-jpa", version.ref = "springBoot" }
-springBootStarterOauth2ResourceServer = { module = "org.springframework.boot:spring-boot-starter-oauth2-resource-server", version.ref = "springBoot" }
+springBootStarterDataRedis = { module = "org.springframework.boot:spring-boot-starter-data-redis", version.ref = "springBoot" }
+springBootStarterLiquibase = { module = "org.springframework.boot:spring-boot-starter-liquibase", version.ref = "springBoot" }
+springBootStarterOauth2ResourceServer = { module = "org.springframework.boot:spring-boot-starter-security-oauth2-resource-server", version.ref = "springBoot" }
 springBootStarterSecurity = { module = "org.springframework.boot:spring-boot-starter-security", version.ref = "springBoot" }
-springBootStarterWeb = { module = "org.springframework.boot:spring-boot-starter-web", version.ref = "springBoot" }
-springBootStarterBucket4j = { module = "com.giffing.bucket4j.spring.boot.starter:bucket4j-spring-boot-starter", version.ref = "springBootBucket4j" }
+springBootStarterWeb = { module = "org.springframework.boot:spring-boot-starter-webmvc", version.ref = "springBoot" }
 springDocOpenApiStarterWebMvcUi = { module = "org.springdoc:springdoc-openapi-starter-webmvc-ui", version.ref = "springDocOpenApiStarter" }
 springGradleDependencyManagementPlugin = { module = "io.spring.gradle:dependency-management-plugin", version.ref = "springGradleDependencyManagement" }
 
@@ -45,6 +44,13 @@ springBootStarterWebMvcTest = { module = "org.springframework.boot:spring-boot-s
 testContainersJunit = { module = "org.testcontainers:junit-jupiter", version.ref = "testContainers" }
 testContainersKeycloak = { module = "com.github.dasniko:testcontainers-keycloak", version.ref = "testContainersKeycloak" }
 testContainersPostgres = { module = "org.testcontainers:postgresql", version.ref = "testContainers" }
+testContainersRedis = { module = "com.redis:testcontainers-redis", version.ref = "testContainersRedis" }
+
+# DO NOT DELETE - Imported by string value in common-conventions.gradle.kts
+kotestAssertionsCore = { module = "io.kotest:kotest-assertions-core", version.ref = "kotestAssertionsCore" }
+kotlinReflect = { module = "org.jetbrains.kotlin:kotlin-reflect", version.ref = "kotlin" }
+kotlinxSerializationJson = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinxSerializationJson" }
+mockitoCore = { module = "org.mockito:mockito-core", version.ref = "mockitoCore" }
 
 [plugins]
 kotlinJpa = { id = "org.jetbrains.kotlin.plugin.jpa", version.ref = "kotlin" }

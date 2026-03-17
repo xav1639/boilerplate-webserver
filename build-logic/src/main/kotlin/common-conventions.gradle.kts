@@ -1,4 +1,8 @@
-// Can't access libs the same way in this file as you would in other modules (https://docs.gradle.org/current/userguide/version_catalogs.html#:~:text=//%20Unfortunately%20it%20is%20not%20possible%20the%20version%20catalog%20in%20buildSrc%20code%20for%20plugins)
+/**
+ * You cannot access libs the same way in this file as you would in other modules
+ *
+ * See: https://docs.gradle.org/current/userguide/version_catalogs.html
+ */
 plugins {
     kotlin("jvm")
     kotlin("plugin.spring")

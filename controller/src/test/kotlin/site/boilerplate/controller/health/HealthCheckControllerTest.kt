@@ -3,25 +3,21 @@ package site.boilerplate.controller.health
 import io.kotest.matchers.shouldBe
 import org.junit.jupiter.api.Test
 import org.mockito.Mockito.`when`
-import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest
 import org.springframework.http.HttpStatus
 import org.springframework.test.context.bean.override.mockito.MockitoBean
-import org.springframework.test.web.servlet.MockMvc
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get
+import site.boilerplate.controller.BaseWebMvcTest
 import site.boilerplate.controller.Routes
 import site.boilerplate.entity.ServerProperties
 import site.boilerplate.repository.ServerPropertiesRepository
 
 @AutoConfigureMockMvc(addFilters = false)
 @WebMvcTest(controllers = [HealthCheckController::class])
-class HealthCheckControllerTest {
+class HealthCheckControllerTest : BaseWebMvcTest() {
     @MockitoBean
     lateinit var serverPropertiesRepository: ServerPropertiesRepository
-
-    @Autowired
-    lateinit var mockMvc: MockMvc
 
     @Test
     fun `I can get a valid response from the health check endpoint`() {

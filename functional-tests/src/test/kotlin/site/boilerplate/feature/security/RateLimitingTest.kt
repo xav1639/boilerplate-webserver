@@ -5,11 +5,9 @@ import io.restassured.module.kotlin.extensions.Given
 import io.restassured.module.kotlin.extensions.Then
 import io.restassured.module.kotlin.extensions.When
 import org.junit.jupiter.api.Test
-import org.springframework.test.annotation.DirtiesContext
 import site.boilerplate.controller.Routes
 import site.boilerplate.feature.FunctionalTest
 
-@DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_EACH_TEST_METHOD)
 class RateLimitingTest : FunctionalTest() {
     @Test
     fun `Anonymous users receive an error after too many requests`() {
@@ -29,10 +27,10 @@ class RateLimitingTest : FunctionalTest() {
     }
 
     @Test
-    fun `Authenticated users have a different limit`() {
+    fun `Authenticated users also receive an error after too many requests`() {
         val accessToken = getAccessToken()
 
-        repeat(21) {
+        repeat(20) {
             Given {
                 contentType(ContentType.JSON)
                 header("Authorization", "Bearer $accessToken")
@@ -41,6 +39,15 @@ class RateLimitingTest : FunctionalTest() {
             } Then {
                 statusCode(200)
             }
+        }
+
+        Given {
+            contentType(ContentType.JSON)
+            header("Authorization", "Bearer $accessToken")
+        } When {
+            get(Routes.HEALTH)
+        } Then {
+            statusCode(429)
         }
     }
 }

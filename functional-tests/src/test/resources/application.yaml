@@ -1,6 +1,9 @@
 health-check:
   message: Hello, World!
 
+rate-limiter:
+  bucket-size: 20
+
 spring:
   liquibase:
     change-log: classpath:/db/changelog/db.changelog-sql.yaml

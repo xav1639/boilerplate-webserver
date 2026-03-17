@@ -8,12 +8,11 @@ plugins {
 dependencies {
     // Spring Boot
     api(libs.springBootStarterDataJpa)
+    api(libs.springBootStarterDataRedis)
+    implementation(libs.springBootStarterLiquibase)
 
     // PostgreSQL Driver
     implementation(libs.postgresqlDriver)
-
-    // Liquibase Schema Migration
-    implementation(libs.liquibase)
 }
 
 tasks.bootJar {

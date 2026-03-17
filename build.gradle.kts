@@ -6,6 +6,9 @@ plugins {
 }
 
 ext {
+    // todo - Bug in 7.0.3 that fucks with HTTP Headers for non-authenticated routes
+    // todo - change this when next spring release upgrades relevant version
+    set("spring-security.version", "7.0.4")
 }
 
 description = "Boilerplate Webserver"

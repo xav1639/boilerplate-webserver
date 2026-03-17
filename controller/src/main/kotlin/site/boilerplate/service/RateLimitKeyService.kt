@@ -4,14 +4,13 @@ import jakarta.servlet.http.HttpServletRequest
 import org.springframework.http.HttpHeaders
 import org.springframework.security.oauth2.jwt.JwtDecoder
 import org.springframework.stereotype.Service
+import site.boilerplate.logging.logger
 
-/**
- * Used by Bucket4j to determine if user is authenticated and creating cache keys
- */
-@Service("rateLimitKeyService")
+@Service
 class RateLimitKeyService(
     private val jwtDecoder: JwtDecoder
 ) {
+    @Suppress("TooGenericExceptionCaught")
     fun getUserId(request: HttpServletRequest): String? {
         val bearerPrefix = "Bearer "
 
@@ -26,10 +25,14 @@ class RateLimitKeyService(
             val jwt = jwtDecoder.decode(token)
 
             jwt.subject
-        } catch (_: Exception) {
+        } catch (e: Exception) {
+            logger.error("Exception caught trying to decode JWT token: ", e)
+
             null
         }
     }
 
-    fun isAuthenticated(request: HttpServletRequest): Boolean = getUserId(request) != null
+    companion object {
+        private val logger = logger()
+    }
 }

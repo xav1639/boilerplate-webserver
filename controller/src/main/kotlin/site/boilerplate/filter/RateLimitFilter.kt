@@ -22,7 +22,7 @@ class RateLimitFilter(
     private val proxyManager: LettuceBasedProxyManager<ByteArray>,
     private val rateLimitKeyService: RateLimitKeyService
 ) : Filter {
-    // todo - In a real application, this should probably be adjusted to accommodate actual needs
+    // In a real application, this should probably be adjusted to accommodate actual needs
     @Suppress("TooGenericExceptionCaught")
     override fun doFilter(
         request: ServletRequest,

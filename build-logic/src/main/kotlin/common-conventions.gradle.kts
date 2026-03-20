@@ -37,7 +37,6 @@ dependencies {
     testImplementation(libs.findLibrary("kotestAssertionsCore").get())
     testImplementation(libs.findLibrary("mockitoCore").get())
 
-    // todo why?
     mockitoAgent(libs.findLibrary("mockitoCore").get()) {
         isTransitive = false
     }
@@ -50,6 +49,6 @@ kotlin {
 }
 
 tasks.test {
-    jvmArgs.add("-javaagent:${mockitoAgent.asPath}")
+    jvmArgs("-javaagent:${mockitoAgent.asPath}")
     useJUnitPlatform()
 }

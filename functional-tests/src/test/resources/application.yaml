@@ -1,3 +1,6 @@
+cors:
+  allowed-origins: http://localhost:5173
+
 health-check:
   message: Hello, World!
 
@@ -5,9 +8,20 @@ rate-limiter:
   bucket-size: 20
 
 spring:
-  liquibase:
-    change-log: classpath:/db/changelog/db.changelog-sql.yaml
   config:
     import:
       - classpath:/application.yaml
-      - classpath:/application-dev.yaml
+  datasource:
+    redis: # todo - Add SSL for production
+      host: localhost
+      username: redis
+      password: password
+  liquibase:
+    change-log: classpath:/db/changelog/db.changelog-sql.yaml
+    contexts: dev
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          audience: boilerplate-ui-audience
+          client-id: boilerplate-functional-test-client

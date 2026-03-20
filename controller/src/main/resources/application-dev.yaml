@@ -23,9 +23,9 @@ spring:
     oauth2:
       resourceserver:
         jwt:
-          issuer-uri: http://localhost:7080/realms/boilerplate-local
-          client-id: boilerplate-local-client
           audience: boilerplate-ui-audience
+          client-id: boilerplate-local-client
+          issuer-uri: http://localhost:7080/realms/boilerplate-local
 
 springdoc:
   api-docs:

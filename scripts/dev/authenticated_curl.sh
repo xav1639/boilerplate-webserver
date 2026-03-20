@@ -54,8 +54,6 @@ access_token_response=$(curl -s -X POST "${base_url}/realms/${realm}/protocol/op
 
 access_token=$(echo "$access_token_response" | jq -r '.access_token')
 
-echo "$access_token_response"
-
 api_response=$(curl -s -H "Authorization: Bearer $access_token" "$@")
 
 echo "$api_response"

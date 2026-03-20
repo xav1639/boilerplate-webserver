@@ -1,3 +1,10 @@
+## [1.8.1](https://github.com/xav1639/boilerplate-webserver/compare/v1.8.0...v1.8.1) (2026-03-20)
+
+
+### Bug Fixes
+
+* **devdeps:** upgrade all dependencies in package.json ([dc9b112](https://github.com/xav1639/boilerplate-webserver/commit/dc9b1124dad1787608c350b9b36c45e55fe9ede5))
+
 # [1.8.0](https://github.com/xav1639/boilerplate-webserver/compare/v1.7.2...v1.8.0) (2026-03-20)
 
 

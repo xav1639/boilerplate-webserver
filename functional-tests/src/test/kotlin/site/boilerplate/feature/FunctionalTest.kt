@@ -5,6 +5,7 @@ import io.restassured.RestAssured
 import io.restassured.http.ContentType
 import org.junit.jupiter.api.BeforeEach
 import org.springframework.beans.factory.annotation.Autowired
+import org.springframework.beans.factory.annotation.Value
 import org.springframework.boot.test.context.SpringBootTest
 import org.springframework.boot.test.web.server.LocalServerPort
 import org.springframework.test.context.DynamicPropertyRegistry
@@ -16,11 +17,14 @@ import site.boilerplate.Application
     webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT
 )
 abstract class FunctionalTest {
+    @Autowired
+    lateinit var redisClient: RedisClient
+
     @LocalServerPort
     private var port: Int = 0
 
-    @Autowired
-    lateinit var redisClient: RedisClient
+    @Value($$"${spring.security.oauth2.resourceserver.jwt.issuer-uri}")
+    lateinit var issuerUri: String
 
     @BeforeEach
     fun setup() {
@@ -43,33 +47,38 @@ abstract class FunctionalTest {
             .formParam("client_id", "boilerplate-functional-test-client")
             .formParam("username", "badmin")
             .formParam("password", "password")
-            .post("${TestContainers.keycloakContainer.authServerUrl}${TOKEN_PATH}")
+            .post("$issuerUri$KC_TOKEN_PATH")
             .body
             .jsonPath()
             .getString("access_token")
 
     companion object {
-        private const val TOKEN_PATH = "/realms/boilerplate-functional-test/protocol/openid-connect/token"
+        private const val KC_BASE_PATH = "/realms/boilerplate-functional-test"
+        private const val KC_TOKEN_PATH = "/protocol/openid-connect/token"
 
+        /**
+         * Your IDE might say this is unused, but it's 100% used
+         */
         @JvmStatic
         @DynamicPropertySource
         fun configureProperties(registry: DynamicPropertyRegistry) {
+            // Postgres
             registry.add("spring.datasource.hikari.jdbc-url") { TestContainers.postgresContainer.jdbcUrl }
             registry.add("spring.datasource.hikari.username") { TestContainers.postgresContainer.username }
             registry.add("spring.datasource.hikari.password") { TestContainers.postgresContainer.password }
 
+            // Keycloak
+            println("ports: ${TestContainers.keycloakContainer.portBindings.joinToString { it }}")
+            println(
+                "adding to registry: ${"http://localhost:${TestContainers.keycloakContainer.getMappedPort(
+                    8080
+                )}$KC_BASE_PATH"}"
+            )
             registry.add("spring.security.oauth2.resourceserver.jwt.issuer-uri") {
-                "${TestContainers.keycloakContainer.authServerUrl}/realms/boilerplate-functional-test"
+                "http://localhost:${TestContainers.keycloakContainer.getMappedPort(8080)}$KC_BASE_PATH"
             }
 
-            registry.add("spring.security.oauth2.resourceserver.jwt.client-id") {
-                "boilerplate-functional-test-client"
-            }
-
-            registry.add("spring.security.oauth2.resourceserver.jwt.audience") {
-                "boilerplate-ui-audience"
-            }
-
+            // Redis
             registry.add("spring.datasource.redis.port") { TestContainers.redisContainer.getMappedPort(6379) }
         }
     }

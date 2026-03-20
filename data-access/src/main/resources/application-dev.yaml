@@ -1,7 +1,0 @@
-spring:
-  datasource:
-    hikari:
-      # todo - do i need this?
-      jdbc-url: jdbc:postgresql://localhost:5432/boilerplate-postgres
-      username: postgres
-      password: password

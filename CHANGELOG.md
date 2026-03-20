@@ -1,3 +1,11 @@
+# [1.8.0](https://github.com/xav1639/boilerplate-webserver/compare/v1.7.2...v1.8.0) (2026-03-20)
+
+
+### Features
+
+* **cache:** use custom Bucket4J implementation with Redis for caching ([34c7d7a](https://github.com/xav1639/boilerplate-webserver/commit/34c7d7a007ba069b624b2baf4f30e5be55d5764c))
+* **deps:** upgrade all dependencies where applicable and centralize versions ([5705251](https://github.com/xav1639/boilerplate-webserver/commit/57052514c80158b778e5a968346087a92997898f))
+
 ## [1.7.2](https://github.com/xav1639/boilerplate-webserver/compare/v1.7.1...v1.7.2) (2026-01-30)
 
 

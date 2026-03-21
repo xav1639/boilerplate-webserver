@@ -7,19 +7,8 @@ plugins {
 
 ext {
     /**
-     * Bug in 7.0.3 that fucks with HTTP Headers for non-authenticated routes
-     *
-     * todo - change this when next spring release upgrades relevant version
+     * dependency version overrides go here
      */
-    set("spring-security.version", "7.0.4")
-
-    /**
-     * jackson-core-3.0.4.jar: CVE-2026-29062
-     * jackson-databind-3.0.4.jar: CVE-2026-29062
-     *
-     * todo - upgrade when either springBootStarterWeb or springdocOpenApiStarterWebMvcUi get upgraded
-     */
-    set("jackson.version", "3.1.0")
 }
 
 description = "Boilerplate Webserver"

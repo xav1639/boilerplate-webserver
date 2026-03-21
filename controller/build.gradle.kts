@@ -5,6 +5,18 @@ plugins {
 }
 
 dependencies {
+    /**
+     * swagger-ui-5.32.0.jar: swagger-ui-bundle.js: CVE-2025-15599, CVE-2026-0540
+     * swagger-ui-5.32.0.jar: swagger-ui-es-bundle.js: CVE-2025-15599, CVE-2026-0540
+     *
+     * todo - upgrade when springDocOpenApiStarter is upgraded
+     */
+    implementation("org.webjars:swagger-ui") {
+        version {
+            strictly("5.32.1")
+        }
+    }
+
     // Local sub-projects
     implementation(project(":common"))
     implementation(project(":data-access"))

@@ -1,3 +1,15 @@
+# [1.9.0](https://github.com/xav1639/boilerplate-webserver/compare/v1.8.1...v1.9.0) (2026-03-22)
+
+
+### Bug Fixes
+
+* **vulns:** upgrade jackson swagger lodash due to known vulnerabilities ([fbca437](https://github.com/xav1639/boilerplate-webserver/commit/fbca43727be44d4b1411ea568857d3d2d9649ffe))
+
+
+### Features
+
+* **spring:** upgrade spring again... ([b90a354](https://github.com/xav1639/boilerplate-webserver/commit/b90a354757b097d54fb028fe311e2db20e6412cf))
+
 ## [1.8.1](https://github.com/xav1639/boilerplate-webserver/compare/v1.8.0...v1.8.1) (2026-03-20)
 
 

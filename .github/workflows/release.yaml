@@ -156,7 +156,7 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           build-args: |
-            SPRING_PROFILES_ACTIVE=test
+            SPRING_PROFILES_ACTIVE=cds-training
             NEW_VERSION=${{ needs.release.outputs.version-no-prefix }}
           context: .
           no-cache: true

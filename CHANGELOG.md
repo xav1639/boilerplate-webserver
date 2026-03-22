@@ -1,3 +1,10 @@
+## [1.9.1](https://github.com/xav1639/boilerplate-webserver/compare/v1.9.0...v1.9.1) (2026-03-22)
+
+
+### Bug Fixes
+
+* **docker:** fixed broken docker build due to redis autowiring during CDS training ([1facbc5](https://github.com/xav1639/boilerplate-webserver/commit/1facbc5b8c013bc8635b8953b570cdc10cd50f6d))
+
 # [1.9.0](https://github.com/xav1639/boilerplate-webserver/compare/v1.8.1...v1.9.0) (2026-03-22)
 
 

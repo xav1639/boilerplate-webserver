@@ -5,15 +5,70 @@ plugins {
 }
 
 dependencies {
-    /**
-     * swagger-ui-5.32.0.jar: swagger-ui-bundle.js: CVE-2025-15599, CVE-2026-0540
-     * swagger-ui-5.32.0.jar: swagger-ui-es-bundle.js: CVE-2025-15599, CVE-2026-0540
-     *
-     * todo - upgrade when springDocOpenApiStarter is upgraded
-     */
+    // todo - upgrade when springBoot is upgraded
+    implementation("io.netty:netty-buffer") {
+        version {
+            strictly("4.2.13.Final")
+        }
+    }
+    implementation("io.netty:netty-codec-base") {
+        version {
+            strictly("4.2.13.Final")
+        }
+    }
+    implementation("io.netty:netty-codec-dns") {
+        version {
+            strictly("4.2.13.Final")
+        }
+    }
+    implementation("io.netty:netty-common") {
+        version {
+            strictly("4.2.13.Final")
+        }
+    }
+    implementation("io.netty:netty-handler") {
+        version {
+            strictly("4.2.13.Final")
+        }
+    }
+    implementation("io.netty:netty-resolver") {
+        version {
+            strictly("4.2.13.Final")
+        }
+    }
+    implementation("io.netty:netty-resolver-dns") {
+        version {
+            strictly("4.2.13.Final")
+        }
+    }
+    implementation("io.netty:netty-transport") {
+        version {
+            strictly("4.2.13.Final")
+        }
+    }
+    implementation("io.netty:netty-transport-native-unix-common") {
+        version {
+            strictly("4.2.13.Final")
+        }
+    }
+    implementation("org.apache.tomcat.embed:tomcat-embed-core") {
+        version {
+            strictly("11.0.22")
+        }
+    }
+    implementation("org.apache.tomcat.embed:tomcat-embed-websocket") {
+        version {
+            strictly("11.0.22")
+        }
+    }
+    implementation("org.postgresql:postgresql") {
+        version {
+            strictly("42.7.11")
+        }
+    }
     implementation("org.webjars:swagger-ui") {
         version {
-            strictly("5.32.1")
+            strictly("5.32.5")
         }
     }
 

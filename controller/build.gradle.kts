@@ -46,6 +46,7 @@ dependencies {
             strictly("4.2.13.Final")
         }
     }
+
     implementation("io.netty:netty-transport-native-unix-common") {
         version {
             strictly("4.2.13.Final")
